@@ -81,7 +81,7 @@
       animation: popIn 0.25s ease-out forwards;
     }
   </style>
-<style>body.lingo-night{background:#26352f!important}body.lingo-night .card-cozy{background:#e4e9df!important;color:#26352f!important}body.lingo-night #main-dashboard{background:#c8d3c6;border-radius:20px}</style></head>
+<style>body.lingo-night{background:#26352f!important}body.lingo-night .card-cozy{background:#e4e9df!important;color:#26352f!important}body.lingo-night #main-dashboard{background:#c8d3c6;border-radius:20px}</style><style>#chapter-content-container .card-cozy{padding:clamp(20px,4vw,36px);font-size:1rem;line-height:1.8}#chapter-content-container .text-xs,#chapter-content-container .text-sm{font-size:.98rem;line-height:1.75}#chapter-content-container h3{margin-bottom:1rem}#chapter-content-container .grid{gap:1rem}#chapter-content-container [class*="rounded-2xl"]{padding:1rem}#chapter-navigation button:disabled{opacity:.45;cursor:not-allowed}</style></head>
 <body class="min-h-screen flex flex-col selection:bg-butter selection:text-ink">
 
   <!-- Toast Notification -->
@@ -274,7 +274,7 @@
       </div>
 
       <!-- Interactive Flip Flashcards Widget -->
-      <section class="card-cozy p-4 sm:p-5 bg-white">
+      <section id="flashcard-stage" class="card-cozy p-4 sm:p-5 bg-white">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
           <div>
             <span class="px-2.5 py-0.5 rounded-full bg-pastelpink text-ink text-[11px] font-extrabold">🃏 Kartu Hafalan Cepat</span>
@@ -291,7 +291,7 @@
           role="button"
           tabindex="0"
           aria-label="Kartu hafalan. Tekan Enter atau Spasi untuk membalik kartu"
-          class="rounded-2xl border-2 border-slate-200 bg-cream p-5 sm:p-7 min-h-[190px] flex flex-col items-center justify-center text-center cursor-pointer select-none relative hover:border-sage transition"
+          class="rounded-2xl border-2 border-slate-200 bg-cream p-5 sm:p-7 min-h-[300px] sm:min-h-[360px] flex flex-col items-center justify-center text-center cursor-pointer select-none relative hover:border-sage transition"
         >
           <span class="absolute top-3 left-3.5 px-2.5 py-0.5 rounded-full bg-skysoft/70 text-[11px] font-extrabold text-ink" id="fc-tag">Bab 01 • Vocab</span>
           <span class="absolute top-3 right-3.5 text-[11px] font-bold text-slate-400">👆 Ketuk untuk balik</span>
@@ -305,7 +305,7 @@
           <div id="fc-back-view" class="hidden space-y-2 mt-3 w-full max-w-lg">
             <div class="text-[11px] font-extrabold uppercase tracking-widest text-amber-600">ARTI & PENJELASAN</div>
             <div id="fc-back-title" class="font-display text-xl sm:text-2xl font-bold text-ink">Terkenal / Ternama</div>
-            <div id="fc-back-detail" class="p-3 rounded-xl bg-butter/55 border border-amber-200 text-xs sm:text-sm text-ink font-medium"></div>
+            <div id="fc-back-detail" class="p-5 rounded-xl bg-butter/55 border border-amber-200 text-base leading-relaxed text-ink font-medium"></div>
           </div>
         </div>
 
@@ -326,10 +326,10 @@
       <!-- Dynamic Chapter Content Container -->
       <div id="chapter-content-container" class="space-y-4"></div>
 
-      <section id="learning-journey" class="card-cozy p-5 space-y-2"></section>
+      <section id="chapter-navigation" class="card-cozy p-5 space-y-3"></section><section id="learning-journey" class="card-cozy p-5 space-y-2"></section>
       <section id="chapter-extras" class="card-cozy p-5 space-y-2"></section><section id="mini-practice" class="card-cozy p-5 space-y-3" aria-live="polite"></section>
       <!-- Bottom Quick Jump to 40-Question Quiz -->
-      <div class="card-cozy p-5 bg-sage/15 border-sage/30 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div id="final-jump-card" class="card-cozy p-5 bg-sage/15 border-sage/30 flex flex-col sm:flex-row items-center justify-between gap-3">
         <div>
           <h3 class="font-display text-lg font-bold text-ink">Sudah Siap Uji Pemahaman?</h3>
           <p class="text-xs sm:text-sm text-slate-600">Uji pemahaman lintas bab setelah selesai belajar.</p>
@@ -1564,10 +1564,12 @@ var CHAPTER_VIEWS = {
         }
       }
 
+      var studyStep=0;
       function renderStudyChapter(chKey, shouldScroll) {
         loadLearning(); applyTheme();
         if (!CHAPTER_VIEWS[chKey]) chKey='ch1';
         state.activeChapter = chKey;
+        studyStep=0;
         fcIndex=chapterCards()[0]; fcFlipped=false; renderFlashcard(); renderMini(chKey); renderExtras(chKey); renderJourney();
         saveSavedState();
 
@@ -1581,6 +1583,7 @@ var CHAPTER_VIEWS = {
         }
 
         document.getElementById('chapter-content-container').innerHTML = CHAPTER_VIEWS[chKey] || CHAPTER_VIEWS.ch1;
+        showStudyStep(0,false);
         if (shouldScroll) {
           scrollToElement(document.getElementById('study-anchor'));
         }
@@ -1619,27 +1622,46 @@ var CHAPTER_VIEWS = {
         var b=document.createElement('button');b.type='button';b.className='text-sm font-bold underline';b.textContent='🎨 Study theme / Night Study';b.onclick=function(){learning.night=!learning.night;applyTheme();saveLearning();};root.appendChild(b);
       }
       function applyTheme(){document.body.classList.toggle('lingo-night',!!learning.night);}
-      var activities=[
-        ['Timeline Puzzle','Order these life events from earliest to latest.',['She was born.','She began studying music.','She released her first album.','She received a lifetime award.']],
-        ['Match the Majas','Which device matches “The stars winked at us”?',['Personification','Hyperbole','Simile','Irony']],
-        ['Story Builder','Order the story events.',['A girl lived near a forest.','She lost her way in the woods.','A guide helped her find the path.','She returned home safely.']],
-        ['Reading Detective','Which evidence best supports the inference that a character is generous?',['She shared her only meal with a stranger.','She wore a blue coat.','She lived near a river.','She woke at six.']]
-      ];
-      function renderExtras(ch){
-        var root=document.getElementById('chapter-extras');root.replaceChildren();var p=chapterProgress(ch),a=activities[Number(ch.slice(-1))-1];
-        function el(tag,t){var e=document.createElement(tag);e.textContent=t;root.appendChild(e);return e;}
-        function btn(t,fn){var b=el('button',t);b.type='button';b.className='block w-full text-left p-2 my-1 rounded-xl border bg-cream font-bold text-sm';b.onclick=fn;return b;}
-        btn(p.read?'✓ Materi sudah dipelajari':'✓ Tandai materi selesai dibaca',function(){p.read=!p.read;saveLearning();renderExtras(ch);renderJourney();});
-        el('h3','🧩 '+a[0]).className='font-display font-bold text-lg mt-3';el('p',a[1]);
-        var ordered=ch==='ch1'||ch==='ch3',chosen=[],options=shuffleList(a[2]),feedback=el('p',p.activity?'✓ Activity completed':'');
-        options.forEach(function(opt){var b=btn(opt,function(){if(ordered){chosen.push(opt);b.disabled=true;feedback.textContent=chosen.join(' → ');if(chosen.length===4){if(chosen.every(function(v,i){return v===a[2][i];})){p.activity=true;feedback.textContent='✓ Correct order!';}else{feedback.textContent='Not quite. Try again.';}}}else{if(opt===a[2][0]){p.activity=true;feedback.textContent='✓ Correct!';}else feedback.textContent='Try another answer.';}saveLearning();renderJourney();});});
-        btn('Reset activity',function(){renderExtras(ch);});
-        el('h3','📒 Mistake Notebook').className='font-display font-bold text-lg mt-4';
-        var keys=Object.keys(p.mistakes);if(!keys.length)el('p','Belum ada kesalahan yang perlu ditinjau.');
-        keys.forEach(function(k){var m=p.mistakes[k];el('p',k).className='font-bold mt-2';el('p','Your answer: '+m.wrong+' • Correct: '+m.correct);el('p',m.explanation).className='text-sm';btn('✓ Sudah memahami konsep ini',function(){delete p.mistakes[k];saveLearning();renderExtras(ch);});});
-        if(keys.length)btn('Practice mistakes again',function(){var bank=MINI_BANK[Number(ch.slice(-1))-1].filter(function(q){return keys.indexOf(q[0])>=0;});miniState[ch]={i:0,score:0,picked:null,order:shuffleList(bank),opts:null,review:true};renderMini(ch);document.getElementById('mini-practice').scrollIntoView({behavior:'smooth'});});
+      var activityRounds=[[["Order the life events.",["She was born.","She began studying music.","She released her first album.","She received a lifetime award."]],["Arrange the biography structure.",["Introduce the person's background.","Describe early experiences.","Explain major achievements.","Reflect on the person's legacy."]],["Order this fictional athlete's journey.",["He joined a school team.","He trained for a regional contest.","He won a national medal.","He retired and coached young athletes."]]],[["The stars winked at us.",["Personification","Hyperbole","Simile","Irony"]],["Her smile was like sunshine.",["Simile","Metaphor","Idiom","Paradox"]],["My backpack weighs a ton.",["Hyperbole","Irony","Alliteration","Simile"]],["Time is a thief.",["Metaphor","Personification","Onomatopoeia","Simile"]],["The bees went buzz.",["Onomatopoeia","Irony","Oxymoron","Metaphor"]],["Deafening silence.",["Oxymoron","Simile","Idiom","Hyperbole"]],["Wild winds whistle.",["Alliteration","Paradox","Irony","Metaphor"]],["A fire station burns down.",["Situational irony","Simile","Hyperbole","Alliteration"]],["Break the ice.",["Idiom","Onomatopoeia","Simile","Oxymoron"]],["Less is more.",["Paradox","Alliteration","Hyperbole","Simile"]]],[["Order the story events.",["A girl lived near a forest.","She lost her way in the woods.","A guide helped her find the path.","She returned home safely."]],["Arrange the plot.",["A boy found a mysterious key.","A stranger tried to steal it.","The boy hid it and asked for help.","The key was returned to its owner."]],["Arrange the narrative structure.",["Introduce characters and setting.","Present the conflict.","Resolve the conflict.","Reflect on the lesson."]]],[["Which evidence suggests generosity?",["She shared her only meal with a stranger.","She wore a blue coat.","She lived near a river.","She woke at six."]],["Which evidence suggests persistence?",["He tried again after three failures.","He bought a new shirt.","He sat near a window.","He arrived on Monday."]],["Which clue suggests fear?",["Her hands trembled as she approached the door.","She carried a notebook.","She wore black shoes.","She drank water."]],["Which clue suggests regret?",["He wished he had apologized sooner.","He opened the window.","He walked to school.","He counted the chairs."]],["Which clue supports a theme of teamwork?",["Together they repaired the broken bridge.","The bridge was old.","The river was deep.","The sky was cloudy."]]]];
+      var activityNames=['Timeline Puzzle','Match the Majas','Story Builder','Reading Detective'];
+      function showStudyStep(step,scroll){
+        studyStep=Math.max(0,Math.min(4,step));
+        var ids=['chapter-content-container','flashcard-stage','chapter-extras','mini-practice','learning-journey'];
+        ids.forEach(function(id,i){document.getElementById(id).classList.toggle('hidden',i!==studyStep);});
+        document.getElementById('final-jump-card').classList.toggle('hidden',studyStep!==4||state.activeChapter!=='ch4');
+        var nav=document.getElementById('chapter-navigation');nav.replaceChildren();
+        var title=document.createElement('h3');title.className='font-display text-xl font-bold';title.textContent=chapterNames[Number(state.activeChapter.slice(-1))-1]+' • '+['Explore the Material','Flashcard Corner','Learning Playground','Mini Practice','Chapter Review'][studyStep];nav.appendChild(title);
+        var progress=document.createElement('p');progress.className='text-sm text-sagedark font-bold';progress.textContent='Step '+(studyStep+1)+' of 5';nav.appendChild(progress);
+        function b(t,fn,disabled){var e=document.createElement('button');e.type='button';e.textContent=t;e.disabled=!!disabled;e.className='px-4 py-3 rounded-xl bg-sage text-white font-bold mr-2 mb-1';e.onclick=fn;nav.appendChild(e);}
+        b('← Back',function(){showStudyStep(studyStep-1,true);},studyStep===0);
+        if(studyStep<4)b('Continue →',function(){if(studyStep===0){chapterProgress(state.activeChapter).read=true;saveLearning();renderJourney();}showStudyStep(studyStep+1,true);},false);
+        else if(state.activeChapter!=='ch4')b('Next Chapter →',function(){renderStudyChapter('ch'+(Number(state.activeChapter.slice(-1))+1),true);},false);
+        else b('Final Challenge →',function(){switchMainTab('quiz');window.scrollTo(0,0);},false);
+        if(studyStep===2||studyStep===4)renderExtras(state.activeChapter);
+        if(studyStep===4){renderJourney();renderReview(state.activeChapter);}
+        if(scroll)scrollToElement(document.getElementById('study-anchor'));
       }
-      function renderMini(ch) {
+      function renderReview(ch){
+        var root=document.getElementById('learning-journey'),p=chapterProgress(ch);
+        var h=document.createElement('h3');h.className='font-display text-xl font-bold mt-4';h.textContent='📒 Chapter Review • Best Mini Practice: '+p.best+'/10';root.appendChild(h);
+        Object.keys(p.mistakes).forEach(function(k){var m=p.mistakes[k],e=document.createElement('p');e.className='p-3 rounded-xl bg-cream text-ink';e.textContent=k+' — Your answer: '+m.wrong+' • Correct: '+m.correct+'. '+m.explanation;root.appendChild(e);});
+        if(Object.keys(p.mistakes).length){var b=document.createElement('button');b.type='button';b.className='p-3 rounded-xl bg-sage text-white font-bold';b.textContent='Practice mistakes again';b.onclick=function(){var bank=MINI_BANK[Number(ch.slice(-1))-1].filter(function(q){return Object.prototype.hasOwnProperty.call(p.mistakes,q[0]);});miniState[ch]={i:0,score:0,picked:null,order:shuffleList(bank),opts:null,review:true};renderMini(ch);showStudyStep(3,true);};root.appendChild(b);}
+      }
+      function renderExtras(ch){
+        var root=document.getElementById('chapter-extras');root.replaceChildren();var p=chapterProgress(ch),idx=Number(ch.slice(-1))-1,rounds=activityRounds[idx],ordered=idx===0||idx===2;
+        var g=p.game||(p.game={round:0,score:0});if(g.round>rounds.length)g.round=0;
+        function el(tag,t){var e=document.createElement(tag);e.textContent=t;root.appendChild(e);return e;}
+        function btn(t,fn){var b=el('button',t);b.type='button';b.className='block w-full text-left p-4 my-2 rounded-2xl border bg-cream text-ink font-bold text-base';b.onclick=fn;return b;}
+        el('h3','🧩 '+activityNames[idx]).className='font-display font-bold text-2xl';
+        if(g.round>=rounds.length){el('p','Wonderful! All rounds completed. Score: '+g.score+'/'+rounds.length);btn('Play again',function(){p.game={round:0,score:0};saveLearning();renderExtras(ch);});btn('Continue to Mini Practice →',function(){showStudyStep(3,true);});return;}
+        var a=rounds[g.round],chosen=[],locked=false,buttons=[];
+        el('p','Round '+(g.round+1)+' / '+rounds.length).className='text-sm font-bold text-sagedark';
+        el('h4',a[0]).className='text-lg font-bold py-3';
+        var feedback=el('p','');
+        function finish(ok){locked=true;buttons.forEach(function(b){b.disabled=true;});if(ok)g.score++;feedback.textContent=ok?'✓ Excellent!':'Not quite. Correct answer: '+(ordered?a[1].join(' → '):a[1][0]);btn('Next round →',function(){g.round++;if(g.round===rounds.length)p.activity=true;saveLearning();renderJourney();renderExtras(ch);});}
+        shuffleList(a[1]).forEach(function(opt){var b=btn(opt,function(){if(locked)return;if(ordered){chosen.push(opt);b.disabled=true;feedback.textContent=chosen.join(' → ');if(chosen.length===a[1].length)finish(chosen.every(function(v,i){return v===a[1][i];}));}else finish(opt===a[1][0]);});buttons.push(b);});
+      }
+            function renderMini(ch) {
         var root=document.getElementById('mini-practice');
         var bank=MINI_BANK[Number(ch.slice(-1))-1];
         var m=miniState[ch] || (miniState[ch]={i:0,score:0,picked:null,order:shuffleList(bank),opts:null});
@@ -1650,7 +1672,7 @@ var CHAPTER_VIEWS = {
         if(m.i>=bank.length){
           if(!m.review){var p=chapterProgress(ch);p.done=true;p.best=Math.max(p.best,m.score);saveLearning();renderJourney();}
           add('p','Hasil latihan: '+m.score+' / '+bank.length+' benar.','font-bold text-sagedark');
-          button('Ulangi Mini Practice',function(){delete miniState[ch];renderMini(ch);});return;
+          button('Ulangi Mini Practice',function(){delete miniState[ch];renderMini(ch);});button('Continue to Chapter Review →',function(){showStudyStep(4,true);});return;
         }
         add('p','Soal '+(m.i+1)+' / '+bank.length+' • '+m.score+' benar','text-xs font-bold text-slate-600');
         var q=m.order[m.i]; if(!m.opts)m.opts=shuffleList(q.slice(1,5));
