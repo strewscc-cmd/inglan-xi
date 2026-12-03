@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LingoQuest XI: Advanced English Arena</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Fredoka"', 'cursive', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFFDF7',
+            ink: '#2D3748',
+            sage: '#7EA883',
+            sagedark: '#5F8A64',
+            skysoft: '#CFE7FA',
+            butter: '#FFF3B8',
+            butterdark: '#F59E0B',
+            pastelpink: '#FCE8F0',
+            coralsoft: '#F47272',
+            lavender: '#E9D8FD',
+          },
+          boxShadow: {
+            cozy: '0 6px 18px -4px rgba(45, 55, 72, 0.08), 0 2px 6px -1px rgba(45, 55, 72, 0.04)',
+            'cozy-sm': '0 3px 10px -2px rgba(45, 55, 72, 0.07)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFDF7;
+      color: #2D3748;
+      background-image:
+        linear-gradient(to right, rgba(203, 213, 225, 0.28) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(203, 213, 225, 0.28) 1px, transparent 1px);
+      background-size: 24px 24px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .card-cozy {
+      background-color: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 1.35rem;
+      box-shadow: 0 6px 18px -4px rgba(45, 55, 72, 0.07);
+    }
+
+    .btn-cozy {
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.14s ease;
+    }
+    .btn-cozy:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.97) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop-in {
+      animation: popIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-butter selection:text-ink">
+
+  <!-- Toast Notification -->
+  <div id="toast-box" role="status" aria-live="polite" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-full bg-ink text-white text-xs sm:text-sm font-bold shadow-lg border border-white/15">
+    <span id="toast-icon">✨</span>
+    <span id="toast-text">Notifikasi</span>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 1: STUDENT ONBOARDING GATE (XI-7 TO XI-12 ONLY)
+  ========================================================== -->
+  <section id="onboarding-screen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md card-cozy p-6 sm:p-8 animate-pop-in relative overflow-hidden">
+      <!-- Soft Cloud Header Accent -->
+      <div class="bg-skysoft/55 -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 px-6 pt-6 pb-5 mb-6 border-b border-skysoft text-center">
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/90 text-ink text-xs font-extrabold tracking-wide shadow-cozy-sm mb-2">
+          <span>🌿 Bahasa Inggris Lanjutan</span>
+          <span>•</span>
+          <span class="text-sagedark">XI-7 s.d. XI-12</span>
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-ink tracking-tight">
+          LingoQuest <span class="text-sagedark">XI</span>
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-600 font-semibold mt-1">
+          Cozy Study Studio & Latihan 40 Soal Ujian
+        </p>
+      </div>
+
+      <form id="onboarding-form" class="space-y-4">
+        <!-- Nama Lengkap -->
+        <div>
+          <label for="input-name" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">
+            1. Nama Lengkap Siswa <span class="text-coralsoft">*</span>
+          </label>
+          <input
+            type="text"
+            id="input-name"
+            required
+            maxlength="50"
+            placeholder="Ketik nama lengkapmu..."
+            class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 bg-cream focus:bg-white focus:border-sage focus:outline-none font-bold text-ink text-sm transition"
+          />
+          <p id="err-name" class="hidden text-xs font-bold text-coralsoft mt-1">Nama lengkap wajib diisi ya!</p>
+        </div>
+
+        <!-- Nomor Absen -->
+        <div>
+          <label for="input-absen" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">
+            2. Nomor Absen <span class="text-coralsoft">*</span>
+          </label>
+          <input
+            type="number"
+            inputmode="numeric"
+            id="input-absen"
+            min="1"
+            max="45"
+            required
+            placeholder="Contoh: 12"
+            class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 bg-cream focus:bg-white focus:border-sage focus:outline-none font-bold text-ink text-sm transition"
+          />
+          <p id="err-absen" class="hidden text-xs font-bold text-coralsoft mt-1">Isi nomor absen 1–45 ya!</p>
+        </div>
+
+        <!-- Pilih Kelas (XI-7 to XI-12 ONLY) -->
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">
+            3. Pilih Kelas (XI-7 s.d. XI-12) <span class="text-coralsoft">*</span>
+          </label>
+          <div class="grid grid-cols-3 gap-2" id="class-pill-grid">
+            <button type="button" data-cls="XI-7" class="cls-pill py-2.5 rounded-2xl border-2 border-slate-200 bg-cream hover:bg-butter/60 font-extrabold text-sm text-ink transition cursor-pointer">XI-7</button>
+            <button type="button" data-cls="XI-8" class="cls-pill py-2.5 rounded-2xl border-2 border-slate-200 bg-cream hover:bg-butter/60 font-extrabold text-sm text-ink transition cursor-pointer">XI-8</button>
+            <button type="button" data-cls="XI-9" class="cls-pill py-2.5 rounded-2xl border-2 border-slate-200 bg-cream hover:bg-butter/60 font-extrabold text-sm text-ink transition cursor-pointer">XI-9</button>
+            <button type="button" data-cls="XI-10" class="cls-pill py-2.5 rounded-2xl border-2 border-slate-200 bg-cream hover:bg-butter/60 font-extrabold text-sm text-ink transition cursor-pointer">XI-10</button>
+            <button type="button" data-cls="XI-11" class="cls-pill py-2.5 rounded-2xl border-2 border-slate-200 bg-cream hover:bg-butter/60 font-extrabold text-sm text-ink transition cursor-pointer">XI-11</button>
+            <button type="button" data-cls="XI-12" class="cls-pill py-2.5 rounded-2xl border-2 border-slate-200 bg-cream hover:bg-butter/60 font-extrabold text-sm text-ink transition cursor-pointer">XI-12</button>
+          </div>
+          <p id="err-class" class="hidden text-xs font-bold text-coralsoft mt-1">Pilih salah satu kelas dari XI-7 sampai XI-12!</p>
+        </div>
+
+        <!-- Woodland Mascot Picker -->
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-2">
+            4. Pilih Teman Belajar (Mascot)
+          </label>
+          <div id="avatar-picker-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 px-5 rounded-2xl bg-sage hover:bg-sagedark text-white font-display text-lg font-bold tracking-wide shadow-cozy btn-cozy cursor-pointer mt-2"
+        >
+          Mulai Belajar Sekarang 🌱
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 2: MAIN DASHBOARD (STUDY ZONE & 40-QUESTION QUIZ)
+  ========================================================== -->
+  <div id="main-dashboard" class="hidden flex-1 flex flex-col w-full max-w-[860px] mx-auto px-3 sm:px-5 pb-14">
+
+    <!-- Top Cozy Greeting & Student HUD -->
+    <header class="sticky top-2 z-30 mt-2 mb-4 card-cozy px-3.5 py-2.5 flex items-center justify-between gap-2 bg-white/95 backdrop-blur">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div id="hud-avatar" class="w-11 h-11 rounded-2xl bg-skysoft/50 border border-skysoft flex items-center justify-center shrink-0 p-1"></div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span id="hud-name" class="font-extrabold text-sm sm:text-base text-ink truncate max-w-[140px] sm:max-w-[240px]">Siswa</span>
+            <span id="hud-class" class="px-2.5 py-0.5 rounded-full bg-pastelpink text-ink text-[11px] font-extrabold shrink-0">XI-7 • Absen 1</span>
+          </div>
+          <button
+            type="button"
+            id="btn-change-profile"
+            class="text-[11px] font-bold text-slate-400 hover:text-sagedark underline cursor-pointer mt-0.5"
+          >
+            ✎ Ubah Profil
+          </button>
+        </div>
+      </div>
+
+      <!-- Star XP & Streak Badges -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="px-3 py-1.5 rounded-full bg-butter border border-amber-200 text-ink font-extrabold text-xs sm:text-sm flex items-center gap-1 shadow-cozy-sm">
+          <span>⭐</span>
+          <span id="hud-xp">0</span>
+        </div>
+        <div class="px-3 py-1.5 rounded-full bg-sage/15 border border-sage/30 text-sagedark font-extrabold text-xs sm:text-sm flex items-center gap-1" title="Best Streak">
+          <span>🔥</span>
+          <span id="hud-streak">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Segmented Navigation -->
+    <nav class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-white border border-slate-200 shadow-cozy mb-5">
+      <button
+        type="button"
+        id="tab-btn-study"
+        class="py-2.5 px-3 rounded-xl font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-pointer bg-sage text-white shadow-cozy-sm"
+      >
+        <span>📖</span>
+        <span>Materi & Flashcards</span>
+      </button>
+      <button
+        type="button"
+        id="tab-btn-quiz"
+        class="py-2.5 px-3 rounded-xl font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-pointer text-slate-600 hover:bg-cream"
+      >
+        <span>🎯</span>
+        <span>Latihan 40 Soal</span>
+      </button>
+    </nav>
+
+    <!-- =========================================================
+         TAB 1: STUDY ZONE + INTERACTIVE FLASHCARDS
+    ========================================================== -->
+    <main id="panel-study" class="space-y-5 animate-pop-in">
+
+      <!-- Cozy Welcome Hero Banner -->
+      <section class="card-cozy p-4 sm:p-5 bg-gradient-to-r from-skysoft/60 via-skysoft/35 to-butter/40 border-skysoft flex items-center justify-between gap-3">
+        <div class="space-y-1">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/90 text-sagedark text-[11px] font-extrabold">
+            ✨ Target KKM: 85+
+          </span>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-ink">
+            Halo, <span id="banner-student-name">Teman Belajar</span>! 👋
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Pelajari rangkuman 4 bab & kartu hafalan di bawah, lalu uji kesiapanmu di <strong>Latihan 40 Soal</strong>.
+          </p>
+        </div>
+        <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-2xl bg-white/80 p-1.5 shadow-cozy-sm hidden sm:flex items-center justify-center" id="banner-mascot"></div>
+      </section>
+
+      <!-- Interactive Flip Flashcards Widget -->
+      <section class="card-cozy p-4 sm:p-5 bg-white">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-pastelpink text-ink text-[11px] font-extrabold">🃏 Kartu Hafalan Cepat</span>
+            <h2 class="font-display text-lg sm:text-xl font-bold text-ink mt-1">Vocab, Majas & Idiom Wajib Ujian</h2>
+          </div>
+          <div class="text-xs font-extrabold text-sagedark bg-sage/15 px-3 py-1.5 rounded-full self-start">
+            Hafal: <span id="fc-mastered-count">0</span> / <span id="fc-total-count">30</span>
+          </div>
+        </div>
+
+        <!-- Flashcard Flip Stage -->
+        <div
+          id="flashcard-surface"
+          role="button"
+          tabindex="0"
+          aria-label="Kartu hafalan. Tekan Enter atau Spasi untuk membalik kartu"
+          class="rounded-2xl border-2 border-slate-200 bg-cream p-5 sm:p-7 min-h-[190px] flex flex-col items-center justify-center text-center cursor-pointer select-none relative hover:border-sage transition"
+        >
+          <span class="absolute top-3 left-3.5 px-2.5 py-0.5 rounded-full bg-skysoft/70 text-[11px] font-extrabold text-ink" id="fc-tag">Bab 01 • Vocab</span>
+          <span class="absolute top-3 right-3.5 text-[11px] font-bold text-slate-400">👆 Ketuk untuk balik</span>
+
+          <div id="fc-front-view" class="space-y-2 mt-3">
+            <div class="text-[11px] font-extrabold uppercase tracking-widest text-sagedark" id="fc-front-hint">ENGLISH TERM</div>
+            <h3 id="fc-front-text" class="font-display text-2xl sm:text-3xl font-bold text-ink">Renowned</h3>
+            <p class="text-xs text-slate-500 font-medium">Ketuk kartu untuk melihat arti & contoh penggunaannya</p>
+          </div>
+
+          <div id="fc-back-view" class="hidden space-y-2 mt-3 w-full max-w-lg">
+            <div class="text-[11px] font-extrabold uppercase tracking-widest text-amber-600">ARTI & PENJELASAN</div>
+            <div id="fc-back-title" class="font-display text-xl sm:text-2xl font-bold text-ink">Terkenal / Ternama</div>
+            <div id="fc-back-detail" class="p-3 rounded-xl bg-butter/55 border border-amber-200 text-xs sm:text-sm text-ink font-medium"></div>
+          </div>
+        </div>
+
+        <!-- Flashcard Navigation Controls -->
+        <div class="grid grid-cols-3 gap-2 mt-3">
+          <button type="button" id="fc-prev-btn" class="py-2.5 px-3 rounded-xl bg-cream border border-slate-200 hover:bg-slate-100 font-bold text-xs sm:text-sm text-ink btn-cozy cursor-pointer">
+            ← Sebelumnya
+          </button>
+          <button type="button" id="fc-master-btn" class="py-2.5 px-3 rounded-xl bg-sage text-white font-extrabold text-xs sm:text-sm btn-cozy cursor-pointer shadow-cozy-sm">
+            ✓ Tandai Hafal
+          </button>
+          <button type="button" id="fc-next-btn" class="py-2.5 px-3 rounded-xl bg-butter border border-amber-200 hover:brightness-95 font-bold text-xs sm:text-sm text-ink btn-cozy cursor-pointer">
+            Berikutnya →
+          </button>
+        </div>
+      </section>
+
+      <!-- Chapter Selector Pills -->
+      <div id="study-anchor" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button type="button" data-ch="ch1" class="ch-pill px-4 py-2.5 rounded-full border border-sage bg-sage text-white font-display font-bold text-sm whitespace-nowrap cursor-pointer shadow-cozy-sm">
+          📘 Bab 01: Biography
+        </button>
+        <button type="button" data-ch="ch2" class="ch-pill px-4 py-2.5 rounded-full border border-slate-200 bg-white text-ink font-display font-bold text-sm whitespace-nowrap cursor-pointer hover:bg-butter/50">
+          🎭 Bab 02: Figurative
+        </button>
+        <button type="button" data-ch="ch3" class="ch-pill px-4 py-2.5 rounded-full border border-slate-200 bg-white text-ink font-display font-bold text-sm whitespace-nowrap cursor-pointer hover:bg-butter/50">
+          🕯️ Bab 03: Narrative
+        </button>
+        <button type="button" data-ch="ch4" class="ch-pill px-4 py-2.5 rounded-full border border-slate-200 bg-white text-ink font-display font-bold text-sm whitespace-nowrap cursor-pointer hover:bg-butter/50">
+          🧠 Bab 04: Reading HOTS
+        </button>
+      </div>
+
+      <!-- Dynamic Chapter Content Container -->
+      <div id="chapter-content-container" class="space-y-4"></div>
+
+      <!-- Bottom Quick Jump to 40-Question Quiz -->
+      <div class="card-cozy p-5 bg-sage/15 border-sage/30 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div>
+          <h3 class="font-display text-lg font-bold text-ink">Sudah Siap Uji Pemahaman?</h3>
+          <p class="text-xs sm:text-sm text-slate-600">Kerjakan <strong>40 soal pilihan ganda</strong> dan lihat posisimu di Leaderboard angkatan!</p>
+        </div>
+        <button
+          type="button"
+          id="btn-jump-quiz"
+          class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-sage hover:bg-sagedark text-white font-display font-bold text-sm shadow-cozy-sm btn-cozy cursor-pointer shrink-0"
+        >
+          Mulai Latihan 40 Soal →
+        </button>
+      </div>
+    </main>
+
+    <!-- =========================================================
+         TAB 2: PRACTICE QUIZ ARENA (40 QUESTIONS PER SESSION)
+    ========================================================== -->
+    <section id="panel-quiz" class="hidden space-y-4 animate-pop-in">
+
+      <!-- Quiz Start Lobby -->
+      <div id="quiz-start-card" class="card-cozy p-6 sm:p-8 text-center space-y-4 bg-gradient-to-b from-skysoft/45 via-white to-butter/25">
+        <div class="w-20 h-20 mx-auto rounded-3xl bg-white p-2 shadow-cozy-sm flex items-center justify-center" id="lobby-mascot"></div>
+        <div class="inline-block px-3.5 py-1 rounded-full bg-butter border border-amber-200 text-ink text-xs font-extrabold tracking-wide">
+          🎯 Simulasi Ujian • Total 40 Soal
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">
+          Latihan Bahasa Inggris Lanjutan XI
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
+          Setiap sesi latihan terdiri dari <strong>40 soal pilihan ganda (A–E)</strong> yang mencakup seluruh materi Study Guide & soal analisis HOTS. Target kelulusan adalah nilai <strong>≥ 85</strong>!
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-xl mx-auto text-xs font-extrabold">
+          <div class="p-3 rounded-2xl bg-white border border-slate-200 shadow-cozy-sm">📘 Bab 01: Biography</div>
+          <div class="p-3 rounded-2xl bg-white border border-slate-200 shadow-cozy-sm">🎭 Bab 02: Figurative</div>
+          <div class="p-3 rounded-2xl bg-white border border-slate-200 shadow-cozy-sm">🕯️ Bab 03: Narrative</div>
+          <div class="p-3 rounded-2xl bg-white border border-slate-200 shadow-cozy-sm">🧠 Bab 04: Reading HOTS</div>
+        </div>
+
+        <div class="pt-2">
+          <button
+            type="button"
+            id="btn-start-40"
+            class="px-8 py-3.5 rounded-2xl bg-sage hover:bg-sagedark text-white font-display text-lg font-bold shadow-cozy btn-cozy cursor-pointer"
+          >
+            Mulai Sekarang (40 Soal) 🌱
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Question Arena -->
+      <div id="quiz-active-card" class="hidden space-y-4">
+        <!-- Progress Bar HUD -->
+        <div class="card-cozy p-3.5 space-y-2 bg-white">
+          <div class="flex items-center justify-between text-xs font-extrabold text-ink">
+            <span id="q-progress-text" class="px-2.5 py-0.5 rounded-full bg-skysoft/60">Soal 1 / 40</span>
+            <div class="flex items-center gap-2">
+              <span id="q-streak-pill" class="px-2.5 py-0.5 rounded-full bg-butter border border-amber-200">🔥 Streak 0</span>
+              <span id="q-score-pill" class="px-2.5 py-0.5 rounded-full bg-sage/20 text-sagedark">✓ 0 Benar</span>
+            </div>
+          </div>
+          <div class="w-full h-3 rounded-full bg-slate-100 border border-slate-200 overflow-hidden">
+            <div id="q-progress-fill" class="h-full bg-sage rounded-full transition-all duration-300" style="width: 2.5%"></div>
+          </div>
+        </div>
+
+        <!-- Question Body Card (Mockup-Inspired Butter Question Ribbon & Clean Answer Card) -->
+        <div id="question-focus-card" class="card-cozy p-5 sm:p-6 space-y-4 bg-white">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span id="q-chapter-badge" class="px-3 py-1 rounded-full bg-pastelpink text-ink text-xs font-extrabold">
+              Bab 01 • Biography
+            </span>
+            <span id="q-type-badge" class="px-3 py-1 rounded-full bg-skysoft/60 text-ink text-[11px] font-extrabold">
+              Concept
+            </span>
+          </div>
+
+          <!-- Passage Excerpt Box (if present) -->
+          <div id="q-passage-box" class="hidden p-4 rounded-2xl bg-skysoft/30 border border-skysoft text-sm sm:text-base text-ink leading-relaxed">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-sagedark mb-1">📖 Baca Kutipan Teks Berikut:</div>
+            <p id="q-passage-text" class="italic font-medium"></p>
+          </div>
+
+          <!-- Butter-Yellow Question Ribbon -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-butter/65 border border-amber-200/80 space-y-1.5">
+            <div class="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-widest text-amber-800">
+              <span>📌 QUESTION</span>
+            </div>
+            <h3 id="q-prompt-text" class="text-base sm:text-lg font-extrabold text-ink leading-snug">
+              Pertanyaan akan tampil di sini
+            </h3>
+          </div>
+
+          <!-- Answer Container -->
+          <div class="rounded-2xl border border-slate-200 overflow-hidden bg-cream/60">
+            <div class="bg-ink text-white text-center py-1.5 text-[11px] font-extrabold uppercase tracking-widest">
+              ANSWER
+            </div>
+            <div id="q-options-container" class="p-3 sm:p-4 space-y-2.5"></div>
+          </div>
+
+          <!-- Instant Bilingual Explanation Panel -->
+          <div id="q-explanation-box" aria-live="polite" class="hidden rounded-2xl p-4 border-2 space-y-2.5 animate-pop-in">
+            <div class="flex items-center gap-2.5">
+              <div id="q-feedback-mascot" class="w-11 h-11 rounded-2xl bg-white p-1 shadow-cozy-sm shrink-0"></div>
+              <div>
+                <div id="q-feedback-heading" class="font-display font-bold text-base sm:text-lg text-ink">✅ Jawaban Tepat!</div>
+                <div class="text-xs font-semibold text-slate-600">Simak pembahasan ringkasnya di bawah:</div>
+              </div>
+            </div>
+            <p id="q-feedback-body" class="text-sm sm:text-base leading-relaxed text-ink"></p>
+            <div id="q-feedback-trap" class="p-3 rounded-xl bg-white/90 border border-slate-200 text-xs sm:text-sm font-semibold text-ink"></div>
+            <div class="pt-1 flex justify-end">
+              <button
+                type="button"
+                id="btn-next-question"
+                class="px-5 py-2.5 rounded-xl bg-sage hover:bg-sagedark text-white font-display font-bold text-sm shadow-cozy-sm btn-cozy cursor-pointer"
+              >
+                Soal Berikutnya →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           FINAL RESULTS, <85 MOTIVATIONAL RETRY & FULL LEADERBOARD
+      ========================================================== -->
+      <div id="quiz-results-card" class="hidden space-y-5 animate-pop-in">
+
+        <!-- Main Scorecard -->
+        <div class="card-cozy p-6 sm:p-8 text-center space-y-5 bg-white">
+          <div id="res-trophy" class="text-5xl">🏆</div>
+          <div>
+            <span id="res-rank" class="inline-block px-3.5 py-1 rounded-full bg-butter border border-amber-200 text-xs font-extrabold uppercase tracking-wider mb-1.5">
+              Grand Lingo Champion
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">
+              Latihan 40 Soal Selesai!
+            </h2>
+            <p id="res-identity" class="text-sm font-extrabold text-sagedark mt-1">
+              Nama Siswa • Kelas XI-7 • Absen 1
+            </p>
+          </div>
+
+          <!-- Score Summary Bento -->
+          <div class="grid grid-cols-3 gap-2.5 max-w-md mx-auto">
+            <div class="p-3 rounded-2xl bg-skysoft/45 border border-skysoft">
+              <div class="text-[11px] font-extrabold uppercase text-slate-600">Nilai Akhir</div>
+              <div id="res-score" class="font-display text-2xl sm:text-3xl font-bold text-ink">100</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-sage/15 border border-sage/30">
+              <div class="text-[11px] font-extrabold uppercase text-slate-600">Benar / Salah</div>
+              <div id="res-accuracy" class="font-display text-xl sm:text-2xl font-bold text-ink">40B / 0S</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-butter/70 border border-amber-200">
+              <div class="text-[11px] font-extrabold uppercase text-slate-600">Total XP</div>
+              <div id="res-xp" class="font-display text-2xl sm:text-3xl font-bold text-ink">+4000</div>
+            </div>
+          </div>
+
+          <!-- MOTIVATIONAL RETRY GATE (< 85) OR CONGRATULATIONS (>= 85) -->
+          <div id="res-motivation-box" class="max-w-md mx-auto text-left rounded-2xl p-4 sm:p-5 border-2 space-y-3">
+            <div class="flex items-start gap-3">
+              <div id="res-moti-mascot" class="w-14 h-14 rounded-2xl bg-white p-1.5 shadow-cozy-sm shrink-0"></div>
+              <div class="space-y-1">
+                <h3 id="res-moti-title" class="font-display text-lg font-bold text-ink">Semangat! Sedikit Lagi Tembus 85!</h3>
+                <p id="res-moti-text" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+              </div>
+            </div>
+            <div id="res-moti-actions" class="flex flex-col sm:flex-row gap-2 pt-1"></div>
+          </div>
+
+          <!-- Chapter-by-Chapter Mastery Bars -->
+          <div class="max-w-md mx-auto text-left space-y-2 rounded-2xl p-4 bg-cream border border-slate-200">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-600">📊 Rincian Penguasaan Per Bab:</div>
+            <div id="res-chapter-bars" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Auto-Sync Status -->
+          <div class="max-w-md mx-auto space-y-2">
+            <p id="res-submit-status" class="text-xs sm:text-sm font-bold text-slate-600"></p>
+            <button type="button" id="btn-resend" class="hidden px-4 py-2 rounded-xl bg-coralsoft text-white font-display font-bold text-sm shadow-cozy-sm btn-cozy cursor-pointer">
+              🔁 Kirim Ulang Nilai
+            </button>
+          </div>
+
+          <!-- Collapsible Formatted Report for Teacher -->
+          <details class="max-w-md mx-auto text-left rounded-2xl border border-slate-200 bg-cream/70 p-3.5">
+            <summary class="text-xs font-extrabold text-slate-600 cursor-pointer select-none">
+              📄 Lihat & Salin Teks Laporan Nilai (Opsional)
+            </summary>
+            <div class="mt-2.5 space-y-2">
+              <pre id="res-report-pre" class="text-xs font-mono text-ink whitespace-pre-wrap leading-relaxed bg-white p-3 rounded-xl border border-slate-200"></pre>
+              <button
+                type="button"
+                id="btn-copy-report"
+                class="w-full py-2.5 px-4 rounded-xl bg-white border border-slate-300 hover:bg-butter/50 text-ink font-display font-bold text-xs sm:text-sm btn-cozy cursor-pointer"
+              >
+                📋 Salin Laporan Nilai
+              </button>
+            </div>
+          </details>
+
+          <!-- Bottom Primary Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+            <button
+              type="button"
+              id="btn-retry-40"
+              class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-sage hover:bg-sagedark text-white font-display font-bold text-sm sm:text-base shadow-cozy-sm btn-cozy cursor-pointer"
+            >
+              🔄 Coba Ulang Latihan 40 Soal
+            </button>
+            <button
+              type="button"
+              id="btn-back-study"
+              class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-butter border border-amber-200 text-ink font-display font-bold text-sm sm:text-base btn-cozy cursor-pointer"
+            >
+              📖 Pelajari Materi Lagi
+            </button>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             LIVE FULL-COHORT LEADERBOARD (XI-7 TO XI-12)
+        ========================================================== -->
+        <div class="card-cozy p-5 sm:p-6 bg-white space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-butter border border-amber-200 text-ink text-[11px] font-extrabold">
+                🏆 Peringkat Angkatan • XI-7 s.d. XI-12
+              </span>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-ink mt-1">
+                Leaderboard Siswa
+              </h3>
+            </div>
+            <button
+              type="button"
+              id="btn-refresh-lb"
+              class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-skysoft/60 hover:bg-skysoft text-ink font-extrabold text-xs btn-cozy cursor-pointer"
+            >
+              🔄 Refresh Peringkat
+            </button>
+          </div>
+
+          <!-- Personal Rank Highlight Banner -->
+          <div id="lb-personal-banner" class="p-3.5 rounded-2xl bg-gradient-to-r from-sage/15 to-skysoft/40 border border-sage/30 text-xs sm:text-sm font-bold text-ink">
+            Memuat posisimu di peringkat angkatan...
+          </div>
+
+          <!-- Class Filter Pills & Search -->
+          <div class="space-y-2.5">
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="lb-class-filters">
+              <button type="button" data-lbcls="ALL" class="lb-cls-btn px-3 py-1.5 rounded-full bg-ink text-white text-xs font-extrabold whitespace-nowrap cursor-pointer">Semua Kelas</button>
+              <button type="button" data-lbcls="XI-7" class="lb-cls-btn px-3 py-1.5 rounded-full bg-cream border border-slate-200 text-ink text-xs font-extrabold whitespace-nowrap cursor-pointer">XI-7</button>
+              <button type="button" data-lbcls="XI-8" class="lb-cls-btn px-3 py-1.5 rounded-full bg-cream border border-slate-200 text-ink text-xs font-extrabold whitespace-nowrap cursor-pointer">XI-8</button>
+              <button type="button" data-lbcls="XI-9" class="lb-cls-btn px-3 py-1.5 rounded-full bg-cream border border-slate-200 text-ink text-xs font-extrabold whitespace-nowrap cursor-pointer">XI-9</button>
+              <button type="button" data-lbcls="XI-10" class="lb-cls-btn px-3 py-1.5 rounded-full bg-cream border border-slate-200 text-ink text-xs font-extrabold whitespace-nowrap cursor-pointer">XI-10</button>
+              <button type="button" data-lbcls="XI-11" class="lb-cls-btn px-3 py-1.5 rounded-full bg-cream border border-slate-200 text-ink text-xs font-extrabold whitespace-nowrap cursor-pointer">XI-11</button>
+              <button type="button" data-lbcls="XI-12" class="lb-cls-btn px-3 py-1.5 rounded-full bg-cream border border-slate-200 text-ink text-xs font-extrabold whitespace-nowrap cursor-pointer">XI-12</button>
+            </div>
+
+            <input
+              type="text"
+              id="lb-search-input"
+              placeholder="🔍 Cari alias atau kelas..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-cream focus:bg-white focus:border-sage focus:outline-none text-xs sm:text-sm font-semibold text-ink"
+            />
+          </div>
+
+          <!-- Leaderboard List Container -->
+          <div id="lb-list-container" class="space-y-2 max-h-[420px] overflow-y-auto pr-1">
+            <div class="text-center py-6 text-xs text-slate-500 font-semibold">
+              Menghubungkan ke server peringkat...
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+  </div>
+
+  <!-- =========================================================
+       PURE VANILLA JAVASCRIPT (ZERO EXTERNAL TRANSPILERS)
+  ========================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+         1. WOODLAND ANIMAL MASCOTS (4 COZY INLINE SVGS)
+      ---------------------------------------------------------- */
+      var AVATARS = [
+        {
+          id: 'bear',
+          name: 'Bear Scholar',
+          bg: 'bg-butter/70',
+          svg: '<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="17" cy="20" r="8" fill="#D4A373" stroke="#2D3748" stroke-width="2.2"/><circle cx="47" cy="20" r="8" fill="#D4A373" stroke="#2D3748" stroke-width="2.2"/><circle cx="32" cy="36" r="20" fill="#D4A373" stroke="#2D3748" stroke-width="2.2"/><ellipse cx="32" cy="42" rx="9" ry="7" fill="#FFFDF7" stroke="#2D3748" stroke-width="1.8"/><circle cx="24" cy="32" r="2.8" fill="#2D3748"/><circle cx="40" cy="32" r="2.8" fill="#2D3748"/><circle cx="32" cy="40" r="2.8" fill="#2D3748"/><path d="M28 45 Q32 48 36 45" stroke="#2D3748" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'
+        },
+        {
+          id: 'bunny',
+          name: 'Bunny Reader',
+          bg: 'bg-pastelpink',
+          svg: '<svg viewBox="0 0 64 64" class="w-full h-full"><ellipse cx="23" cy="18" rx="5" ry="13" fill="#FFFDF7" stroke="#2D3748" stroke-width="2.2"/><ellipse cx="41" cy="18" rx="5" ry="13" fill="#FFFDF7" stroke="#2D3748" stroke-width="2.2"/><ellipse cx="23" cy="18" rx="2.5" ry="9" fill="#F9A8D4"/><ellipse cx="41" cy="18" rx="2.5" ry="9" fill="#F9A8D4"/><circle cx="32" cy="39" r="18" fill="#FFFDF7" stroke="#2D3748" stroke-width="2.2"/><circle cx="25" cy="36" r="2.6" fill="#2D3748"/><circle cx="39" cy="36" r="2.6" fill="#2D3748"/><circle cx="21" cy="41" r="2.8" fill="#F9A8D4" opacity="0.7"/><circle cx="43" cy="41" r="2.8" fill="#F9A8D4" opacity="0.7"/><polygon points="32,40 29.5,43 34.5,43" fill="#F47272"/><path d="M28 46 Q32 49 36 46" stroke="#2D3748" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'
+        },
+        {
+          id: 'bird',
+          name: 'Bluebird Ace',
+          bg: 'bg-skysoft/70',
+          svg: '<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="32" cy="36" r="20" fill="#7CC4FA" stroke="#2D3748" stroke-width="2.2"/><path d="M27 16 Q32 10 35 17" stroke="#2D3748" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="42" rx="12" ry="10" fill="#FFFDF7"/><circle cx="24" cy="32" r="2.8" fill="#2D3748"/><circle cx="40" cy="32" r="2.8" fill="#2D3748"/><polygon points="32,35 28,40 36,40" fill="#FBBF24" stroke="#2D3748" stroke-width="1.8"/></svg>'
+        },
+        {
+          id: 'squirrel',
+          name: 'Squirrel Star',
+          bg: 'bg-sage/20',
+          svg: '<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="46" cy="38" r="12" fill="#E07A5F" stroke="#2D3748" stroke-width="2.2"/><circle cx="19" cy="21" r="6" fill="#E07A5F" stroke="#2D3748" stroke-width="2.2"/><circle cx="41" cy="21" r="6" fill="#E07A5F" stroke="#2D3748" stroke-width="2.2"/><circle cx="30" cy="36" r="19" fill="#E07A5F" stroke="#2D3748" stroke-width="2.2"/><ellipse cx="30" cy="42" rx="10" ry="8" fill="#FFF3B8"/><circle cx="23" cy="33" r="2.8" fill="#2D3748"/><circle cx="37" cy="33" r="2.8" fill="#2D3748"/><circle cx="30" cy="39" r="2.5" fill="#2D3748"/><path d="M26 44 Q30 47 34 44" stroke="#2D3748" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'
+        }
+      ];
+
+      /* ---------------------------------------------------------
+         2. FLASHCARDS DECK DATA (30 HIGH-YIELD CARDS)
+      ---------------------------------------------------------- */
+      var FLASHCARDS = [
+        { tag: 'Bab 01 • Vocab', front: 'Renowned', title: 'Terkenal / Ternama', detail: 'Synonym: Famous | Antonym: Unknown' },
+        { tag: 'Bab 01 • Vocab', front: 'Persistent', title: 'Gigih / Pantang Menyerah', detail: 'Synonym: Determined | Antonym: Easily discouraged' },
+        { tag: 'Bab 01 • Vocab', front: 'Resilient', title: 'Tangguh / Cepat Pulih', detail: 'Synonym: Adaptable | Antonym: Fragile' },
+        { tag: 'Bab 01 • Vocab', front: 'Adversity', title: 'Kesulitan / Kemunduran', detail: 'Synonym: Hardship | Antonym: Ease' },
+        { tag: 'Bab 01 • Vocab', front: 'Pioneering', title: 'Perintis / Inovatif', detail: 'Synonym: Innovative | Antonym: Conventional' },
+        { tag: 'Bab 01 • Vocab', front: 'Humble', title: 'Rendah Hati', detail: 'Synonym: Modest | Antonym: Arrogant' },
+        { tag: 'Bab 01 • Vocab', front: 'Accomplishment', title: 'Pencapaian / Prestasi', detail: 'Synonym: Achievement | Antonym: Failure' },
+        { tag: 'Bab 01 • Vocab', front: 'Remarkable', title: 'Luar Biasa', detail: 'Synonym: Extraordinary | Antonym: Ordinary' },
+        { tag: 'Bab 02 • Majas', front: 'Simile vs Metaphor', title: 'Perbandingan Tidak Langsung vs Langsung', detail: 'Simile pakai like/as ("Her smile is like sunshine"). Metaphor langsung ("Her words were daggers").' },
+        { tag: 'Bab 02 • Majas', front: 'Personification', title: 'Benda Mati Diberi Sifat Manusia', detail: 'Contoh: "The wind whispered" / "The walls seemed to whisper".' },
+        { tag: 'Bab 02 • Majas', front: 'Oxymoron vs Paradox', title: 'Frasa Kontradiktif vs Pernyataan Kebenaran', detail: 'Oxymoron: "Deafening silence" (2 kata). Paradox: "Less is more" / "The more I learn, the less I know".' },
+        { tag: 'Bab 02 • Majas', front: 'Situational Irony', title: 'Kejadian Bertolak Belakang dengan Ekspektasi', detail: 'Contoh: Kantor pemadam kebakaran justru terbakar habis (A fire station burns down).' },
+        { tag: 'Bab 02 • Majas', front: 'Alliteration vs Onomatopoeia', title: 'Bunyi Konsonan Awal vs Tiruan Bunyi', detail: 'Alliteration: "Seven silver swans swam". Onomatopoeia: "Bang, splash, meow".' },
+        { tag: 'Bab 02 • Idiom', front: 'A piece of cake', title: 'Sangat Mudah (Very easy)', detail: 'Contoh: The English quiz was a piece of cake because I studied hard.' },
+        { tag: 'Bab 02 • Idiom', front: 'Break a leg', title: 'Semoga Berhasil (Good luck)', detail: 'Biasa diucapkan sebelum seseorang tampil di panggung atau ujian.' },
+        { tag: 'Bab 02 • Idiom', front: 'Under the weather', title: 'Sedang Kurang Enak Badan (Feeling unwell)', detail: 'Jangan diartikan secara harfiah sebagai "di bawah cuaca".' },
+        { tag: 'Bab 02 • Idiom', front: 'Spill the beans / Let the cat out of the bag', title: 'Membocorkan Rahasia (Reveal a secret)', detail: 'Kedua idiom ini memiliki makna yang sama persis.' },
+        { tag: 'Bab 02 • Idiom', front: 'Hit the books', title: 'Belajar dengan Serius (Study seriously)', detail: 'Contoh: Finals are next week, so it is time to hit the books!' },
+        { tag: 'Bab 02 • Idiom', front: 'Once in a blue moon', title: 'Sangat Jarang Terjadi (Very rarely)', detail: 'Contoh: He visits his hometown once in a blue moon.' },
+        { tag: 'Bab 02 • Idiom', front: 'A blessing in disguise', title: 'Hikmah di Balik Musibah', detail: 'Sesuatu yang awalnya tampak buruk tetapi berujung membawa kebaikan.' },
+        { tag: 'Bab 02 • Idiom', front: 'Bite the bullet', title: 'Memberanikan Diri Menghadapi Situasi Sulit', detail: 'Face a difficult or unpleasant situation bravely.' },
+        { tag: 'Bab 02 • Idiom', front: 'The last straw', title: 'Masalah Terakhir yang Menghabiskan Kesabaran', detail: 'Final problem that ends someone\'s patience.' },
+        { tag: 'Bab 03 • Narrative', front: 'Metode STEAL', title: 'Indirect Characterization (Penokohan Tersirat)', detail: 'Speech, Thoughts, Effect on others, Actions, Looks.' },
+        { tag: 'Bab 03 • Narrative', front: 'Dynamic vs Static Character', title: 'Tokoh Berubah vs Tokoh Tetap', detail: 'Dynamic mengalami perubahan karakter; Static tetap sama dari awal hingga akhir.' },
+        { tag: 'Bab 03 • Narrative', front: 'Third-Person Omniscient vs Limited', title: 'Serba Tahu vs Terbatas Satu Tokoh', detail: 'Omniscient tahu pikiran semua tokoh; Limited hanya fokus satu tokoh.' },
+        { tag: 'Bab 03 • Narrative', front: 'Foreshadowing vs Flashback', title: 'Petunjuk Masa Depan vs Kilas Balik Masa Lalu', detail: 'Foreshadowing memberi isyarat kejadian mendatang; Flashback kembali ke masa lalu.' },
+        { tag: 'Bab 03 • Vocab', front: 'Reluctant', title: 'Enggan / Ragu-ragu', detail: 'Synonym: Unwilling | Antonym: Eager' },
+        { tag: 'Bab 03 • Vocab', front: 'Deceitful', title: 'Curang / Tidak Jujur', detail: 'Synonym: Dishonest | Antonym: Truthful' },
+        { tag: 'Bab 03 • Vocab', front: 'Concealed', title: 'Tersembunyi', detail: 'Synonym: Hidden | Antonym: Revealed' },
+        { tag: 'Bab 04 • HOTS', front: 'Theme vs Moral Value', title: 'Topik Utama vs Pelajaran Hidup', detail: 'Theme berbentuk topik singkat (Friendship). Moral value berbentuk kalimat pesan (True friends support each other).' }
+      ];
+
+      /* ---------------------------------------------------------
+         3. STUDY GUIDE ELABORATED CHAPTER HTML CONTENT
+      ---------------------------------------------------------- */
+      var CHAPTER_VIEWS = {
+        ch1: [
+          '<div class="card-cozy p-5 bg-sage/10 border-sage/30">',
+          '  <span class="px-2.5 py-0.5 rounded-full bg-sage text-white text-xs font-extrabold">CHAPTER 01 • BIOGRAPHY TEXT</span>',
+          '  <h2 class="font-display text-2xl font-bold text-ink mt-2">Konsep Biografi, Struktur, Grammar & Analisis Tulus</h2>',
+          '  <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed"><strong>Biography</strong> adalah teks faktual tentang perjalanan hidup, perjuangan, pencapaian, dan kontribusi tokoh nyata. Fungsi sosialnya: <em>inform, inspire, explain impact, dan share life lessons</em>.</p>',
+          '  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-3 text-xs">',
+          '    <div class="p-3 rounded-2xl bg-white border border-slate-200"><strong>✍️ Biography:</strong> Ditulis oleh <u>orang lain</u> (pakai <em>he/she</em>).</div>',
+          '    <div class="p-3 rounded-2xl bg-white border border-slate-200"><strong>🪞 Autobiography:</strong> Ditulis oleh <u>tokoh itu sendiri</u> (pakai <em>I/my</em>).</div>',
+          '    <div class="p-3 rounded-2xl bg-white border border-slate-200"><strong>📔 Memoir:</strong> Ditulis tokoh sendiri, fokus pada <u>periode/pengalaman tertentu</u>.</div>',
+          '  </div>',
+          '</div>',
+
+          '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">',
+          '  <div class="card-cozy p-5 space-y-2.5">',
+          '    <h3 class="font-display text-lg font-bold text-ink">🏛️ Generic Structure</h3>',
+          '    <div class="p-3 rounded-2xl bg-cream border border-slate-200 text-xs"><strong>1. Orientation:</strong> Pengenalan identitas tokoh, latar belakang keluarga, & masa awal.</div>',
+          '    <div class="p-3 rounded-2xl bg-cream border border-slate-200 text-xs"><strong>2. Series of Events:</strong> Perjalanan hidup, rintangan (<em>struggles</em>), & pencapaian secara kronologis.</div>',
+          '    <div class="p-3 rounded-2xl bg-cream border border-slate-200 text-xs"><strong>3. Reorientation (Opsional):</strong> Warisan pengaruh (<em>legacy</em>), evaluasi, atau pelajaran hidup.</div>',
+          '  </div>',
+          '  <div class="card-cozy p-5 space-y-2.5">',
+          '    <h3 class="font-display text-lg font-bold text-ink">⚙️ Grammar Essentials & Traps</h3>',
+          '    <div class="p-2.5 rounded-2xl bg-butter/55 border border-amber-200 text-xs"><strong>Simple Past (S + V2):</strong> <em>She released an album.</em><br/><span class="text-coralsoft font-extrabold">⚠️ Jebakan:</span> Negatif wajib V1 → <em>She did not <u>release</u></em> (bukan <em>released</em>!).</div>',
+          '    <div class="p-2.5 rounded-2xl bg-skysoft/45 border border-skysoft text-xs"><strong>Simple Present:</strong> Fakta yang masih berlaku → <em>She <u>is</u> an influential singer.</em></div>',
+          '    <div class="p-2.5 rounded-2xl bg-lavender/45 border border-purple-200 text-xs"><strong>Past Perfect (had + V3):</strong> Aksi lebih awal → <em>He <u>had performed</u> before he became famous.</em></div>',
+          '    <div class="p-2.5 rounded-2xl bg-sage/15 border border-sage/30 text-xs"><strong>Passive Voice (was/were + V3):</strong> <em>An album <u>was released</u> by the singer.</em></div>',
+          '  </div>',
+          '</div>',
+
+          '<div class="card-cozy p-5 space-y-2">',
+          '  <h3 class="font-display text-lg font-bold text-ink">⏳ Chronological Signals (Penanda Urutan Waktu)</h3>',
+          '  <p class="text-xs text-slate-600">Urutan paragraf di soal belum tentu sama dengan urutan kejadian asli! Kuasai kata sinyal ini:</p>',
+          '  <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs pt-1">',
+          '    <div class="p-2.5 rounded-xl bg-cream border border-slate-200"><strong>Initially</strong><br/><span class="text-slate-500">Awalnya</span></div>',
+          '    <div class="p-2.5 rounded-xl bg-cream border border-slate-200"><strong>Previously</strong><br/><span class="text-slate-500">Sebelumnya</span></div>',
+          '    <div class="p-2.5 rounded-xl bg-cream border border-slate-200"><strong>Prior to</strong><br/><span class="text-slate-500">Sebelum</span></div>',
+          '    <div class="p-2.5 rounded-xl bg-cream border border-slate-200"><strong>Subsequently</strong><br/><span class="text-slate-500">Setelah itu</span></div>',
+          '    <div class="p-2.5 rounded-xl bg-cream border border-slate-200"><strong>Shortly afterward</strong><br/><span class="text-slate-500">Tak lama kemudian</span></div>',
+          '    <div class="p-2.5 rounded-xl bg-cream border border-slate-200"><strong>Following</strong><br/><span class="text-slate-500">Setelah / Menyusul</span></div>',
+          '    <div class="p-2.5 rounded-xl bg-cream border border-slate-200"><strong>Throughout</strong><br/><span class="text-slate-500">Sepanjang</span></div>',
+          '    <div class="p-2.5 rounded-xl bg-cream border border-slate-200"><strong>Since then</strong><br/><span class="text-slate-500">Sejak saat itu</span></div>',
+          '    <div class="p-2.5 rounded-xl bg-cream border border-slate-200"><strong>Eventually</strong><br/><span class="text-slate-500">Akhirnya</span></div>',
+          '    <div class="p-2.5 rounded-xl bg-cream border border-slate-200"><strong>Ultimately</strong><br/><span class="text-slate-500">Pada akhirnya</span></div>',
+          '  </div>',
+          '</div>',
+
+          '<div class="card-cozy p-5 bg-skysoft/35 border-skysoft space-y-3">',
+          '  <h3 class="font-display text-lg font-bold text-ink">🎤 Sample Biography & HOTS Breakdown: Tulus</h3>',
+          '  <blockquote class="p-3.5 rounded-2xl bg-white border border-slate-200 text-xs sm:text-sm italic leading-relaxed">"Tulus is an Indonesian singer and songwriter known for his distinctive voice and meaningful lyrics. Before becoming widely recognized, he developed his interest in music and pursued his passion for singing. Throughout his career, his songs have explored love, friendship, self-acceptance and personal growth. His recognizable artistic identity illustrates the importance of creativity and authenticity."</blockquote>',
+          '  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">',
+          '    <div class="p-3 rounded-2xl bg-white border border-slate-200"><strong>🎯 Main Idea & Reference:</strong><br/>Perjalanan karier musik & identitas artistik Tulus. Kata <em>"he/his"</em> merujuk pada <strong>Tulus</strong>.</div>',
+          '    <div class="p-3 rounded-2xl bg-white border border-slate-200"><strong>💡 Implicit Traits & Moral:</strong><br/>Sifat: <em>Creative, passionate, authentic</em>. Pelajaran: Menjadi autentik mendukung kesuksesan.</div>',
+          '    <div class="p-3 rounded-2xl bg-white border border-slate-200"><strong>⚠️ Exam Traps:</strong><br/>Tempat lahir ≠ Main idea. Penghargaan = <em>Achievement</em> (bukan trait). <em>Famous ≠ Successful</em>.</div>',
+          '  </div>',
+          '</div>',
+
+          '<div class="card-cozy p-5">',
+          '  <h3 class="font-display text-lg font-bold text-ink mb-2">📚 Vocabulary Bank Bab 01 (15 Kata Wajib Ujian)</h3>',
+          '  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">',
+          '    <div class="p-2.5 rounded-xl bg-cream border border-slate-200"><strong>Renowned</strong> — Syn: Famous | Ant: Unknown</div>',
+          '    <div class="p-2.5 rounded-xl bg-cream border border-slate-200"><strong>Remarkable</strong> — Syn: Extraordinary | Ant: Ordinary</div>',
+          '    <div class="p-2.5 rounded-xl bg-cream border border-slate-200"><strong>Persistent</strong> — Syn: Determined | Ant: Easily discouraged</div>',
+          '    <div class="p-2.5 rounded-xl bg-cream border border-slate-200"><strong>Influential</strong> — Syn: Impactful | Ant: Insignificant</div>',
+          '    <div class="p-2.5 rounded-xl bg-cream border border-slate-200"><strong>Accomplishment</strong> — Syn: Achievement | Ant: Failure</div>',
+          '    <div class="p-2.5 rounded-xl bg-cream border border-slate-200"><strong>Humble</strong> — Syn: Modest | Ant: Arrogant</div>',
+          '    <div class="p-2.5 rounded-xl bg-cream border border-slate-200"><strong>Resilient</strong> — Syn: Adaptable | Ant: Fragile</div>',
+          '    <div class="p-2.5 rounded-xl bg-cream border border-slate-200"><strong>Dedicated</strong> — Syn: Committed | Ant: Uncommitted</div>',
+          '    <div class="p-2.5 rounded-xl bg-cream border border-slate-200"><strong>Prosperous</strong> — Syn: Successful | Ant: Unsuccessful</div>',
+          '    <div class="p-2.5 rounded-xl bg-cream border border-slate-200"><strong>Courageous</strong> — Syn: Brave | Ant: Cowardly</div>',
+          '    <div class="p-2.5 rounded-xl bg-cream border border-slate-200"><strong>Recognized</strong> — Syn: Acknowledged | Ant: Overlooked</div>',
+          '    <div class="p-2.5 rounded-xl bg-cream border border-slate-200"><strong>Overcome</strong> — Syn: Conquer | Ant: Surrender to</div>',
+          '    <div class="p-2.5 rounded-xl bg-cream border border-slate-200"><strong>Adversity</strong> — Syn: Hardship | Ant: Ease</div>',
+          '    <div class="p-2.5 rounded-xl bg-cream border border-slate-200"><strong>Outstanding</strong> — Syn: Exceptional | Ant: Mediocre</div>',
+          '    <div class="p-2.5 rounded-xl bg-cream border border-slate-200"><strong>Pioneering</strong> — Syn: Innovative | Ant: Conventional</div>',
+          '  </div>',
+          '</div>'
+        ].join(''),
+
+        ch2: [
+          '<div class="card-cozy p-5 bg-butter/55 border-amber-200">',
+          '  <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-xs font-extrabold">CHAPTER 02 • FIGURATIVE LANGUAGE</span>',
+          '  <h2 class="font-display text-2xl font-bold text-ink mt-2">10 Majas, Perbedaan Halus, 3 Jenis Irony & 15 Idioms</h2>',
+          '  <p class="text-xs sm:text-sm text-slate-700 mt-1"><strong>Figurative language</strong> menggunakan bahasa kiasan di luar arti harfiah (<em>literal</em>). Contoh: <em>"I am very hungry"</em> (Literal) vs <em>"I could eat a horse"</em> (Figurative/Hyperbole).</p>',
+          '</div>',
+
+          '<div class="card-cozy p-5">',
+          '  <h3 class="font-display text-lg font-bold text-ink mb-3">🎨 10 Jenis Figurative Language & Contoh Lirik</h3>',
+          '  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">',
+          '    <div class="p-3 rounded-2xl bg-cream border border-slate-200"><strong>1. Simile:</strong> Perbandingan pakai <em>like/as</em>.<br/>Ex: <em>"Her smile is like sunshine."</em> | <em>"We were like two distant stars."</em></div>',
+          '    <div class="p-3 rounded-2xl bg-cream border border-slate-200"><strong>2. Metaphor:</strong> Perbandingan langsung tanpa <em>like/as</em>.<br/>Ex: <em>"Her words were daggers."</em> | <em>"Your voice is my home."</em></div>',
+          '    <div class="p-3 rounded-2xl bg-cream border border-slate-200"><strong>3. Personification:</strong> Benda mati diberi sifat manusia.<br/>Ex: <em>"The wind whispered."</em> | <em>"My memories followed me everywhere."</em></div>',
+          '    <div class="p-3 rounded-2xl bg-cream border border-slate-200"><strong>4. Hyperbole:</strong> Melebih-lebihkan secara sengaja.<br/>Ex: <em>"I have a million things to do."</em> | <em>"I have missed you a thousand times."</em></div>',
+          '    <div class="p-3 rounded-2xl bg-cream border border-slate-200"><strong>5. Irony:</strong> Kontras antara ucapan/harapan dan kenyataan.<br/>Ex: <em>"Great weather!"</em> (saat badai besar).</div>',
+          '    <div class="p-3 rounded-2xl bg-cream border border-slate-200"><strong>6. Onomatopoeia:</strong> Kata tiruan bunyi.<br/>Ex: <em>"The door closed with a bang."</em></div>',
+          '    <div class="p-3 rounded-2xl bg-cream border border-slate-200"><strong>7. Alliteration:</strong> Pengulangan bunyi konsonan awal.<br/>Ex: <em>"Seven silver swans swam silently."</em> / <em>"Peter picked purple peppers."</em></div>',
+          '    <div class="p-3 rounded-2xl bg-cream border border-slate-200"><strong>8. Oxymoron:</strong> Dua kata bertolak belakang dalam satu frasa.<br/>Ex: <em>"Bittersweet memory"</em> / <em>"Deafening silence"</em>.</div>',
+          '    <div class="p-3 rounded-2xl bg-cream border border-slate-200"><strong>9. Paradox:</strong> Pernyataan kontradiktif yang menyimpan kebenaran.<br/>Ex: <em>"Less is more."</em> | <em>"The more I hold on, the more I lose."</em></div>',
+          '    <div class="p-3 rounded-2xl bg-cream border border-slate-200"><strong>10. Idiom:</strong> Ungkapan baku bermakna non-harfiah.<br/>Ex: <em>"A piece of cake"</em> (mudah) | <em>"You left me in the dark"</em> (tanpa info).</div>',
+          '  </div>',
+          '</div>',
+
+          '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">',
+          '  <div class="card-cozy p-5 bg-pastelpink/60 border-pink-200 space-y-2 text-xs">',
+          '    <h3 class="font-display text-lg font-bold text-ink">🚨 Frequently Confused Pairs</h3>',
+          '    <div class="p-2.5 rounded-2xl bg-white border border-slate-200"><strong>Simile vs Metaphor:</strong> <em>Life is like a journey</em> (Simile) vs <em>Life is a journey</em> (Metaphor). Ingat: <em>"I like music"</em> adalah literal (suka), BUKAN simile!</div>',
+          '    <div class="p-2.5 rounded-2xl bg-white border border-slate-200"><strong>Metaphor vs Personification:</strong> <em>The classroom was a zoo</em> (Metaphor) vs <em>The walls listened</em> (pilih Personification jika diberi sifat manusia).</div>',
+          '    <div class="p-2.5 rounded-2xl bg-white border border-slate-200"><strong>Oxymoron vs Paradox:</strong> <em>Deafening silence</em> (frasa 2 kata = Oxymoron) vs <em>The more I learn, the less I know</em> (kalimat pernyataan = Paradox).</div>',
+          '  </div>',
+          '  <div class="card-cozy p-5 bg-skysoft/45 border-skysoft space-y-2 text-xs">',
+          '    <h3 class="font-display text-lg font-bold text-ink">🎭 3 Jenis Irony</h3>',
+          '    <div class="p-2.5 rounded-2xl bg-white border border-slate-200"><strong>1. Verbal Irony:</strong> Mengucapkan kebalikan dari maksud sebenarnya (<em>"Great job!"</em> saat melakukan kesalahan).</div>',
+          '    <div class="p-2.5 rounded-2xl bg-white border border-slate-200"><strong>2. Situational Irony:</strong> Hasil kejadian bertolak belakang dengan ekspektasi (<em>A fire station burns down</em>).</div>',
+          '    <div class="p-2.5 rounded-2xl bg-white border border-slate-200"><strong>3. Dramatic Irony:</strong> Pembaca tahu bahaya/rahasia (penjahat bersembunyi), tetapi tokoh cerita tidak tahu.</div>',
+          '  </div>',
+          '</div>',
+
+          '<div class="card-cozy p-5">',
+          '  <h3 class="font-display text-lg font-bold text-ink mb-2">💎 15 Common Idioms (Wajib Hafal)</h3>',
+          '  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">',
+          '    <div class="p-2.5 rounded-xl bg-butter/50 border border-amber-200"><strong>A piece of cake:</strong> Sangat mudah</div>',
+          '    <div class="p-2.5 rounded-xl bg-butter/50 border border-amber-200"><strong>Break a leg:</strong> Semoga berhasil (Good luck)</div>',
+          '    <div class="p-2.5 rounded-xl bg-butter/50 border border-amber-200"><strong>Under the weather:</strong> Merasa kurang sehat</div>',
+          '    <div class="p-2.5 rounded-xl bg-butter/50 border border-amber-200"><strong>Spill the beans:</strong> Membocorkan rahasia</div>',
+          '    <div class="p-2.5 rounded-xl bg-butter/50 border border-amber-200"><strong>Hit the books:</strong> Belajar dengan serius</div>',
+          '    <div class="p-2.5 rounded-xl bg-butter/50 border border-amber-200"><strong>Once in a blue moon:</strong> Sangat jarang terjadi</div>',
+          '    <div class="p-2.5 rounded-xl bg-butter/50 border border-amber-200"><strong>Cost an arm and a leg:</strong> Sangat mahal</div>',
+          '    <div class="p-2.5 rounded-xl bg-butter/50 border border-amber-200"><strong>Break the ice:</strong> Mencairkan suasana canggung</div>',
+          '    <div class="p-2.5 rounded-xl bg-butter/50 border border-amber-200"><strong>On cloud nine:</strong> Sangat bahagia</div>',
+          '    <div class="p-2.5 rounded-xl bg-butter/50 border border-amber-200"><strong>Let the cat out of the bag:</strong> Membocorkan rahasia</div>',
+          '    <div class="p-2.5 rounded-xl bg-butter/50 border border-amber-200"><strong>A blessing in disguise:</strong> Hikmah di balik hal buruk</div>',
+          '    <div class="p-2.5 rounded-xl bg-butter/50 border border-amber-200"><strong>Bite the bullet:</strong> Berani hadapi situasi sulit</div>',
+          '    <div class="p-2.5 rounded-xl bg-butter/50 border border-amber-200"><strong>The last straw:</strong> Masalah terakhir pemutus sabar</div>',
+          '    <div class="p-2.5 rounded-xl bg-butter/50 border border-amber-200"><strong>See eye to eye:</strong> Sependapat / Setuju</div>',
+          '    <div class="p-2.5 rounded-xl bg-butter/50 border border-amber-200"><strong>A silver lining:</strong> Sisi positif dari situasi buruk</div>',
+          '  </div>',
+          '</div>'
+        ].join(''),
+
+        ch3: [
+          '<div class="card-cozy p-5 bg-pastelpink/70 border-pink-200">',
+          '  <span class="px-2.5 py-0.5 rounded-full bg-coralsoft text-white text-xs font-extrabold">CHAPTER 03 • NARRATIVE TEXT</span>',
+          '  <h2 class="font-display text-2xl font-bold text-ink mt-2">Alur Plot, Penokohan STEAL, Reported Speech & The Last Melody</h2>',
+          '  <p class="text-xs sm:text-sm text-slate-700 mt-1"><strong>Narrative text</strong> menceritakan rangkaian peristiwa berkonflik untuk menghibur (<em>entertain</em>) dan menyampaikan nilai moral. Jenisnya: Fable, Fairy tale, Legend (<em>Malin Kundang</em>), Myth, Folktale, Fantasy, Mystery, Sci-Fi, Historical Fiction, Horror.</p>',
+          '</div>',
+
+          '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">',
+          '  <div class="card-cozy p-5 space-y-2 text-xs">',
+          '    <h3 class="font-display text-lg font-bold text-ink">⛰️ Structure & Plot Arc</h3>',
+          '    <div class="p-2.5 rounded-2xl bg-cream border border-slate-200"><strong>1. Orientation (Exposition):</strong> Tokoh (<em>who</em>), tempat (<em>where</em>), waktu (<em>when</em>).</div>',
+          '    <div class="p-2.5 rounded-2xl bg-cream border border-slate-200"><strong>2. Complication (Rising Action → Climax):</strong> Masalah berkembang hingga puncak ketegangan. <span class="text-coralsoft font-extrabold">Climax = titik balik (BUKAN akhir cerita!).</span></div>',
+          '    <div class="p-2.5 rounded-2xl bg-cream border border-slate-200"><strong>3. Resolution (Falling Action → Resolution):</strong> Penyelesaian konflik (bisa happy/sad).</div>',
+          '    <div class="p-2.5 rounded-2xl bg-cream border border-slate-200"><strong>4. Coda / Reorientation:</strong> Refleksi atau pelajaran moral.</div>',
+          '  </div>',
+          '  <div class="card-cozy p-5 space-y-2 text-xs">',
+          '    <h3 class="font-display text-lg font-bold text-ink">🕵️ Characterization (STEAL) & POV</h3>',
+          '    <div class="p-2.5 rounded-2xl bg-cream border border-slate-200"><strong>Direct vs Indirect (STEAL):</strong> Direct menyebut sifat langsung (<em>Lena was selfish</em>). Indirect lewat <strong>S</strong>peech, <strong>T</strong>houghts, <strong>E</strong>ffect, <strong>A</strong>ctions, <strong>L</strong>ooks.</div>',
+          '    <div class="p-2.5 rounded-2xl bg-cream border border-slate-200"><strong>Dynamic vs Static:</strong> Dynamic berubah wataknya; Static tetap sama. Protagonist tidak selalu baik; Antagonist tidak selalu jahat.</div>',
+          '    <div class="p-2.5 rounded-2xl bg-cream border border-slate-200"><strong>5 POV:</strong> First person (<em>I/we</em>), Second person (<em>you</em>), Third-person limited (1 tokoh), Omniscient (semua tokoh), Objective (hanya aksi luar).</div>',
+          '  </div>',
+          '</div>',
+
+          '<div class="card-cozy p-5 space-y-3 text-xs">',
+          '  <h3 class="font-display text-lg font-bold text-ink">🕰️ Narrative Tenses & Direct → Reported Speech</h3>',
+          '  <div class="p-2.5 rounded-2xl bg-butter/55 border border-amber-200"><strong>Timeline:</strong> <em>She <u>had lost</u> (Past Perfect - kejadian 1) her map BEFORE she <u>entered</u> (Simple Past - kejadian 2) the forest. WHILE she <u>was walking</u> (Past Cont.), she <u>heard</u> a scream.</em></div>',
+          '  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">',
+          '    <div class="p-2.5 rounded-2xl bg-cream border border-slate-200">"I am afraid," she said.<br/>→ <strong>She said that she <u>was</u> afraid.</strong></div>',
+          '    <div class="p-2.5 rounded-2xl bg-cream border border-slate-200">"I will help you," he said to her.<br/>→ <strong>He told her that he <u>would</u> help her.</strong></div>',
+          '    <div class="p-2.5 rounded-2xl bg-cream border border-slate-200">"I have lost my bag," she said.<br/>→ <strong>She said that she <u>had lost</u> her bag.</strong></div>',
+          '    <div class="p-2.5 rounded-2xl bg-cream border border-slate-200">"Don\'t open the door," he said to her.<br/>→ <strong>He told her <u>not to open</u> the door.</strong></div>',
+          '  </div>',
+          '</div>',
+
+          '<div class="card-cozy p-5 bg-lavender/40 border-purple-200 space-y-2.5 text-xs">',
+          '  <h3 class="font-display text-lg font-bold text-ink">🎹 Sample Story Analysis: "The Last Melody"</h3>',
+          '  <p class="p-3 rounded-2xl bg-white border border-slate-200 leading-relaxed">Musisi muda bernama <strong>Arin</strong> menemukan piano tua di teater terbengkalai (<em>"its walls seemed to whisper"</em> = Personification). Muncul arwah musisi yang meminta Arin menyelesaikan komposisi sebelum tengah malam (<em>Character vs Supernatural & Internal fear</em>). Tepat pukul 12, Arin memainkan nada terakhir hingga arwah itu tersenyum dan menghilang. <strong>Moral:</strong> Keberanian dan welas asih mengalahkan rasa takut.</p>',
+          '  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">',
+          '    <div class="p-2 rounded-xl bg-white border border-slate-200"><strong>Terrified:</strong> Frightened / Fearless</div>',
+          '    <div class="p-2 rounded-xl bg-white border border-slate-200"><strong>Furious:</strong> Enraged / Calm</div>',
+          '    <div class="p-2 rounded-xl bg-white border border-slate-200"><strong>Reluctant:</strong> Unwilling / Eager</div>',
+          '    <div class="p-2 rounded-xl bg-white border border-slate-200"><strong>Generous:</strong> Giving / Selfish</div>',
+          '    <div class="p-2 rounded-xl bg-white border border-slate-200"><strong>Deceitful:</strong> Dishonest / Truthful</div>',
+          '    <div class="p-2 rounded-xl bg-white border border-slate-200"><strong>Astonished:</strong> Amazed / Unsurprised</div>',
+          '    <div class="p-2 rounded-xl bg-white border border-slate-200"><strong>Vanished:</strong> Disappeared / Appeared</div>',
+          '    <div class="p-2 rounded-xl bg-white border border-slate-200"><strong>Triumph:</strong> Victory / Defeat</div>',
+          '  </div>',
+          '</div>'
+        ].join(''),
+
+        ch4: [
+          '<div class="card-cozy p-5 bg-skysoft/55 border-skysoft">',
+          '  <span class="px-2.5 py-0.5 rounded-full bg-sky-600 text-white text-xs font-extrabold">CHAPTER 04 • READING STRATEGIES & HOTS HACKS</span>',
+          '  <h2 class="font-display text-2xl font-bold text-ink mt-2">Decoder Kata Kunci Soal & Radar Pengecoh Ujian</h2>',
+          '  <p class="text-xs sm:text-sm text-slate-700 mt-1">Gunakan pemetaan kata kunci soal untuk menjawab soal bacaan panjang dengan cepat dan akurat!</p>',
+          '</div>',
+
+          '<div class="card-cozy p-5">',
+          '  <h3 class="font-display text-lg font-bold text-ink mb-2.5">🔍 Question Cue Decoder</h3>',
+          '  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">',
+          '    <div class="p-3 rounded-2xl bg-cream border border-slate-200"><strong>"Mainly about..."</strong> → Cari <em>Main Idea</em> (gagasan utama paragraf/teks).</div>',
+          '    <div class="p-3 rounded-2xl bg-cream border border-slate-200"><strong>"According to the text..."</strong> → Cari fakta tersurat (<em>Explicit info</em>).</div>',
+          '    <div class="p-3 rounded-2xl bg-cream border border-slate-200"><strong>"It can be inferred / implies..."</strong> → Kesimpulan tersirat berbukti (<em>Inference</em>).</div>',
+          '    <div class="p-3 rounded-2xl bg-cream border border-slate-200"><strong>"Refers to..."</strong> → Rujukan kata ganti (<em>Pronoun reference</em>).</div>',
+          '    <div class="p-3 rounded-2xl bg-cream border border-slate-200"><strong>"Closest / opposite in meaning..."</strong> → Sinonim / Antonim sesuai konteks.</div>',
+          '    <div class="p-3 rounded-2xl bg-cream border border-slate-200"><strong>"NOT true / EXCEPT..."</strong> → Pilih 1 pernyataan yang salah/tidak ada di teks.</div>',
+          '  </div>',
+          '</div>',
+
+          '<div class="card-cozy p-5 bg-pastelpink/60 border-pink-200 text-xs space-y-2">',
+          '  <h3 class="font-display text-lg font-bold text-ink">📡 8 Distractor Traps (Ciri Opsi Pengecoh)</h3>',
+          '  <p>Waspadai opsi yang: <strong>(1) Too broad</strong> (terlalu luas), <strong>(2) Too narrow</strong> (terlalu sempit), <strong>(3) Half-true</strong> (separuh benar separuh salah), <strong>(4) Opposite meaning</strong> (berlawanan), <strong>(5) Unsupported assumption</strong> (tanpa bukti teks), <strong>(6) Irrelevant</strong>, <strong>(7) Extreme words</strong> (memakai kata mutlak seperti <em>always, never, only, everyone</em>), dan <strong>(8) Reversed cause & effect</strong>.</p>',
+          '</div>',
+
+          '<div class="card-cozy p-5 text-xs">',
+          '  <h3 class="font-display text-lg font-bold text-ink mb-2">⚖️ Biography vs Narrative Matrix</h3>',
+          '  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">',
+          '    <div class="p-3 rounded-2xl bg-sage/15 border border-sage/30"><strong>📘 Biography Text:</strong><br/>• Purpose: Inform & inspire<br/>• Content: Factual life events (tokoh nyata)<br/>• Structure: Orientation → Events → Reorientation<br/>• Focus: Life journey & achievements</div>',
+          '    <div class="p-3 rounded-2xl bg-butter/55 border border-amber-200"><strong>🕯️ Narrative Text:</strong><br/>• Purpose: Entertain & communicate values<br/>• Content: Fictional or dramatized stories<br/>• Structure: Orientation → Complication → Resolution<br/>• Focus: Conflict & plot development</div>',
+          '  </div>',
+          '</div>'
+        ].join('')
+      };
+
+      /* ---------------------------------------------------------
+         4. 40-QUESTION EXAM BANK (20 PDF OFFICIAL + 20 HOTS)
+      ---------------------------------------------------------- */
+      var QUIZ_QUESTIONS = [
+        {
+          id: 1, ch: 'ch1', chLabel: 'Bab 01 • Biography', type: 'Concept',
+          q: 'What is the primary social function of a biography?',
+          opts: ['Explain an object', 'Describe an imaginary world', 'Inform readers about someone\'s life', 'Persuade buyers', 'Provide instructions'],
+          ans: 2,
+          exp: '<strong>Biography</strong> adalah teks faktual yang bertujuan menginformasikan (<em>inform</em>) dan menginspirasi pembaca mengenai perjalanan hidup seseorang.',
+          trap: 'Opsi B adalah fungsi Narrative/Fantasy, sedangkan opsi E adalah fungsi Procedure Text.'
+        },
+        {
+          id: 2, ch: 'ch1', chLabel: 'Bab 01 • Biography', type: 'Inference',
+          q: 'Despite failures, the singer continued pursuing her dreams. What trait is shown?',
+          opts: ['Arrogance', 'Persistence', 'Selfishness', 'Carelessness', 'Impatience'],
+          ans: 1,
+          exp: 'Frasa <em>"Despite failures... continued pursuing"</em> (tetap mengejar mimpi meski gagal) menunjukkan sikap gigih/pantang menyerah (<strong>Persistence</strong>).',
+          trap: 'Jangan tertukar dengan <em>Impatience</em> (tidak sabar) yang bernuansa negatif.'
+        },
+        {
+          id: 3, ch: 'ch1', chLabel: 'Bab 01 • Biography', type: 'Grammar',
+          q: 'Which sentence uses simple past correctly?',
+          opts: ['She did not released an album.', 'She was release an album.', 'She had release an album.', 'She released an album.', 'She did released an album.'],
+          ans: 3,
+          exp: 'Kalimat positif Simple Past memakai pola <strong>S + V2</strong> (<em>She released an album</em>).',
+          trap: 'Setelah <em>did / did not</em>, kata kerja harus kembali ke bentuk dasar V1 (<em>release</em>).'
+        },
+        {
+          id: 4, ch: 'ch1', chLabel: 'Bab 01 • Biography', type: 'Vocabulary',
+          q: '"Renowned" is closest in meaning to...',
+          opts: ['Unknown', 'Ordinary', 'Reluctant', 'Inexperienced', 'Famous'],
+          ans: 4,
+          exp: '<strong>Renowned</strong> berarti terkenal atau ternama, sehingga sinonimnya adalah <strong>Famous</strong>.',
+          trap: '<em>Unknown</em> adalah antonim (lawan kata) dari renowned.'
+        },
+        {
+          id: 5, ch: 'ch1', chLabel: 'Bab 01 • Biography', type: 'Structure',
+          q: 'What belongs in a biography orientation?',
+          opts: ['Identity and background', 'Final legacy', 'Fictional solution', 'Climax', 'Moral conclusion'],
+          ans: 0,
+          exp: 'Tahap <strong>Orientation</strong> pada biografi berfungsi memperkenalkan identitas dan latar belakang tokoh.',
+          trap: '<em>Final legacy</em> dan <em>moral conclusion</em> berada di tahap Reorientation.'
+        },
+        {
+          id: 6, ch: 'ch2', chLabel: 'Bab 02 • Figurative', type: 'Device ID',
+          q: '"Her words were daggers." Which figurative device is used?',
+          opts: ['Simile', 'Alliteration', 'Metaphor', 'Onomatopoeia', 'Irony'],
+          ans: 2,
+          exp: 'Perbandingan langsung kata-kata dengan belati tanpa kata <em>like</em> atau <em>as</em> adalah <strong>Metaphor</strong>.',
+          trap: 'Jika menggunakan <em>like/as</em> ("Her words were like daggers"), barulah disebut Simile.'
+        },
+        {
+          id: 7, ch: 'ch2', chLabel: 'Bab 02 • Figurative', type: 'Device ID',
+          q: '"The trees whispered secrets to the moon." Which device is used?',
+          opts: ['Hyperbole', 'Personification', 'Oxymoron', 'Idiom', 'Alliteration'],
+          ans: 1,
+          exp: 'Pohon (benda non-manusia) diberi sifat manusia yaitu membisikkan rahasia (<em>whispered secrets</em>) → <strong>Personification</strong>.',
+          trap: 'Pilih Personification (lebih spesifik) dibanding Metaphor setiap kali benda mati diberi tindakan manusia.'
+        },
+        {
+          id: 8, ch: 'ch2', chLabel: 'Bab 02 • Figurative', type: 'Device ID',
+          q: 'Which expression is an oxymoron?',
+          opts: ['Time is money', 'As white as snow', 'The wind screamed', 'Deafening silence', 'A thousand miles away'],
+          ans: 3,
+          exp: '<strong>Deafening silence</strong> menggabungkan dua kata yang kontradiktif dalam satu frasa → <strong>Oxymoron</strong>.',
+          trap: '<em>Time is money</em> = Metaphor; <em>As white as snow</em> = Simile; <em>The wind screamed</em> = Personification.'
+        },
+        {
+          id: 9, ch: 'ch2', chLabel: 'Bab 02 • Figurative', type: 'Device ID',
+          q: '"The more I learn, the less I know." Which device is used?',
+          opts: ['Paradox', 'Simile', 'Onomatopoeia', 'Alliteration', 'Personification'],
+          ans: 0,
+          exp: 'Pernyataan lengkap yang tampak bertentangan namun mengungkap kebenaran filosofis adalah <strong>Paradox</strong>.',
+          trap: 'Oxymoron berupa frasa 2 kata, sedangkan Paradox berupa pernyataan kalimat utuh.'
+        },
+        {
+          id: 10, ch: 'ch2', chLabel: 'Bab 02 • Figurative', type: 'Idiom',
+          q: 'What does "hit the books" mean?',
+          opts: ['Destroy books', 'Buy books', 'Write a novel', 'Throw books away', 'Study seriously'],
+          ans: 4,
+          exp: 'Idiom <strong>hit the books</strong> berarti belajar dengan tekun/serius (<em>study seriously</em>).',
+          trap: 'Jangan pernah mengartikan idiom secara harfiah.'
+        },
+        {
+          id: 11, ch: 'ch2', chLabel: 'Bab 02 • Figurative', type: 'Irony',
+          q: 'A fire station unexpectedly burns down. Which device is used?',
+          opts: ['Verbal irony', 'Dramatic irony', 'Situational irony', 'Hyperbole', 'Metaphor'],
+          ans: 2,
+          exp: 'Kantor pemadam kebakaran yang justru terbakar merupakan hasil yang bertolak belakang dengan ekspektasi → <strong>Situational Irony</strong>.',
+          trap: '<em>Verbal irony</em> melalui ucapan, sedangkan <em>Dramatic irony</em> saat pembaca tahu rahasia yang tokoh tidak tahu.'
+        },
+        {
+          id: 12, ch: 'ch2', chLabel: 'Bab 02 • Figurative', type: 'Sound Device',
+          q: '"Peter picked purple peppers." Which device is used?',
+          opts: ['Onomatopoeia', 'Alliteration', 'Paradox', 'Irony', 'Simile'],
+          ans: 1,
+          exp: 'Pengulangan bunyi konsonan awal <strong>/p/</strong> secara berurutan disebut <strong>Alliteration</strong>.',
+          trap: '<em>Onomatopoeia</em> adalah tiruan bunyi (seperti <em>bang, buzz</em>).'
+        },
+        {
+          id: 13, ch: 'ch3', chLabel: 'Bab 03 • Narrative', type: 'Conflict',
+          q: 'A character struggles with guilt. Which conflict is this?',
+          opts: ['Character vs nature', 'Character vs society', 'Character vs technology', 'Character vs self', 'Character vs character'],
+          ans: 3,
+          exp: 'Pergulatan batin dengan rasa bersalah (<em>guilt</em>), takut, atau ragu adalah konflik internal: <strong>Character vs self</strong>.',
+          trap: 'Opsi lainnya adalah konflik eksternal (melawan kekuatan di luar diri tokoh).'
+        },
+        {
+          id: 14, ch: 'ch3', chLabel: 'Bab 03 • Narrative', type: 'Plot Arc',
+          q: 'Which stage is the major turning point of a narrative?',
+          opts: ['Orientation', 'Falling action', 'Resolution', 'Exposition', 'Climax'],
+          ans: 4,
+          exp: '<strong>Climax</strong> merupakan puncak ketegangan sekaligus titik balik utama (<em>major turning point</em>) cerita.',
+          trap: 'Climax BUKAN akhir cerita (akhir cerita adalah Resolution).'
+        },
+        {
+          id: 15, ch: 'ch3', chLabel: 'Bab 03 • Narrative', type: 'Grammar',
+          q: 'She _______ her keys before she arrived at the station.',
+          opts: ['Had lost', 'Was losing', 'Has lose', 'Had lose', 'Loses'],
+          ans: 0,
+          exp: 'Kehilangan kunci terjadi lebih awal sebelum tiba di stasiun (<em>arrived</em>), sehingga memakai <strong>Past Perfect (had + V3 → had lost)</strong>.',
+          trap: 'Opsi D salah karena setelah <em>had</em> harus V3 (<em>lost</em>), bukan V1 (<em>lose</em>).'
+        },
+        {
+          id: 16, ch: 'ch3', chLabel: 'Bab 03 • Narrative', type: 'Point of View',
+          q: 'The narrator knows every character\'s thoughts. Which POV is this?',
+          opts: ['First person', 'Second person', 'Third-person limited', 'Third-person omniscient', 'Third-person objective'],
+          ans: 3,
+          exp: 'Narator yang mengetahui isi pikiran semua tokoh disebut <strong>Third-person omniscient</strong>.',
+          trap: '<em>Third-person limited</em> hanya mengetahui pikiran satu tokoh saja.'
+        },
+        {
+          id: 17, ch: 'ch3', chLabel: 'Bab 03 • Narrative', type: 'Characterization',
+          q: 'Which sentence shows indirect characterization?',
+          opts: ['He was generous.', 'She was brave.', 'He gave his last meal to a hungry stranger.', 'She was selfish.', 'He was honest.'],
+          ans: 2,
+          exp: 'Memberikan makanan terakhirnya kepada orang asing menunjukkan sifat dermawan lewat tindakan (<em>Actions</em> dalam STEAL) secara tersirat.',
+          trap: 'Opsi A, B, D, dan E langsung menyebutkan kata sifat (Direct characterization).'
+        },
+        {
+          id: 18, ch: 'ch3', chLabel: 'Bab 03 • Narrative', type: 'Character Type',
+          q: 'A selfish character becomes generous. This character is...',
+          opts: ['Static', 'Dynamic', 'Flat', 'Always an antagonist', 'Always a narrator'],
+          ans: 1,
+          exp: 'Tokoh yang mengalami perubahan sifat atau perkembangan kepribadian signifikan disebut <strong>Dynamic character</strong>.',
+          trap: '<em>Static character</em> sifatnya tetap sama sepanjang cerita.'
+        },
+        {
+          id: 19, ch: 'ch3', chLabel: 'Bab 03 • Narrative', type: 'Literary Device',
+          q: 'What is the function of foreshadowing?',
+          opts: ['Explain moral', 'Introduce every character', 'Return to past', 'End conflict', 'Hint at future events'],
+          ans: 4,
+          exp: '<strong>Foreshadowing</strong> berfungsi memberikan petunjuk atau isyarat awal mengenai peristiwa yang akan terjadi di masa depan.',
+          trap: 'Kembali ke masa lalu adalah fungsi <em>Flashback</em>.'
+        },
+        {
+          id: 20, ch: 'ch3', chLabel: 'Bab 03 • Narrative', type: 'Theme vs Moral',
+          q: 'Which is a moral value rather than a theme?',
+          opts: ['True friendship requires trust and loyalty.', 'Friendship', 'Betrayal', 'Love and sacrifice', 'Struggle for freedom'],
+          ans: 0,
+          exp: '<strong>Moral value</strong> berbentuk pesan pelajaran hidup dalam kalimat utuh, sedangkan <em>Theme</em> hanya topik/frasa singkat.',
+          trap: 'Opsi B–E adalah contoh Theme, bukan Moral Value.'
+        },
+        {
+          id: 21, ch: 'ch1', chLabel: 'Bab 01 • Biography HOTS', type: 'Passage Analysis',
+          passage: '"Before becoming widely recognized, Tulus developed his interest in music and pursued his passion for singing. Throughout his career, his songs have explored love, friendship, self-acceptance and personal growth."',
+          q: 'Based on the excerpt above, what is the main idea and what does "his" refer to?',
+          opts: [
+            'Tulus\'s birthplace; "his" refers to the listener',
+            'Tulus\'s musical career and artistic themes; "his" refers to Tulus',
+            'How to write pop songs; "his" refers to a producer',
+            'Tulus\'s childhood school; "his" refers to a friend',
+            'Ticket prices of concerts; "his" refers to fans'
+          ],
+          ans: 1,
+          exp: 'Kata ganti <strong>his</strong> merujuk pada <strong>Tulus</strong>, dan gagasan utamanya adalah perjalanan karier musik serta tema lagu-lagunya.',
+          trap: 'Tempat lahir atau sekolah masa kecil terlalu sempit (<em>too narrow</em>) untuk menjadi Main Idea.'
+        },
+        {
+          id: 22, ch: 'ch1', chLabel: 'Bab 01 • Biography HOTS', type: 'Passive Voice',
+          q: 'Change into passive voice: "The academy recognized the author for her pioneering novel."',
+          opts: [
+            'The author is recognized by the academy for her pioneering novel.',
+            'The author was recognize by the academy for her pioneering novel.',
+            'The author was recognized by the academy for her pioneering novel.',
+            'The author had recognized by the academy for her pioneering novel.',
+            'Her pioneering novel were recognized by the author.'
+          ],
+          ans: 2,
+          exp: 'Kalimat aktif berbentuk Simple Past (<em>recognized</em>), sehingga bentuk pasifnya memakai <strong>was/were + V3</strong> → <em>The author was recognized...</em>',
+          trap: 'Opsi A memakai Present (<em>is</em>), sedangkan Opsi B tidak memakai V3.'
+        },
+        {
+          id: 23, ch: 'ch1', chLabel: 'Bab 01 • Biography HOTS', type: 'Genre Distinction',
+          q: 'How does a MEMOIR differ from a standard AUTOBIOGRAPHY?',
+          opts: [
+            'A memoir is written by someone else in the third person',
+            'A memoir focuses on a specific period or meaningful experience rather than an entire life',
+            'An autobiography is always purely fictional',
+            'A memoir never contains real events',
+            'An autobiography is only written about historical kings'
+          ],
+          ans: 1,
+          exp: '<strong>Autobiography</strong> mencakup keseluruhan hidup penulis, sedangkan <strong>Memoir</strong> fokus pada periode atau pengalaman tertentu yang paling berkesan.',
+          trap: 'Keduanya sama-sama ditulis sendiri oleh tokohnya.'
+        },
+        {
+          id: 24, ch: 'ch1', chLabel: 'Bab 01 • Biography HOTS', type: 'Chronology Signal',
+          q: '"_______ releasing her debut album, she had spent years performing in small cafés." Which signal fits best?',
+          opts: ['Subsequently', 'Prior to', 'Shortly afterward', 'Since then', 'Ultimately'],
+          ans: 1,
+          exp: 'Tampil di kafe terjadi <strong>sebelum</strong> merilis album (diikuti gerund <em>releasing</em>), maka sinyal yang tepat adalah <strong>Prior to</strong>.',
+          trap: '<em>Subsequently</em> dan <em>Shortly afterward</em> berarti "setelah itu".'
+        },
+        {
+          id: 25, ch: 'ch1', chLabel: 'Bab 01 • Biography HOTS', type: 'Vocabulary Antonym',
+          q: 'Despite severe ADVERSITY, the inventor stayed RESILIENT. What are the ANTONYMS of "adversity" and "resilient"?',
+          opts: ['Hardship and adaptable', 'Ease and fragile', 'Failure and modest', 'Courage and ordinary', 'Victory and committed'],
+          ans: 1,
+          exp: 'Antonim <strong>Adversity</strong> (kesulitan) adalah <strong>Ease</strong> (kemudahan), dan antonim <strong>Resilient</strong> (tangguh) adalah <strong>Fragile</strong> (rapuh).',
+          trap: 'Opsi A justru merupakan sinonim dari kedua kata tersebut!'
+        },
+        {
+          id: 26, ch: 'ch2', chLabel: 'Bab 02 • Figurative HOTS', type: 'Confusion Buster',
+          q: 'Which sentence uses the word "like" LITERALLY (NOT as a simile)?',
+          opts: [
+            'Her voice flowed like a gentle river.',
+            'He fought like a fearless lion.',
+            'I really like listening to acoustic songs on rainy evenings.',
+            'The rumor spread like wildfire.',
+            'Time slipped away like sand.'
+          ],
+          ans: 2,
+          exp: 'Pada <em>"I really like listening to acoustic songs"</em>, kata <strong>like</strong> adalah kata kerja biasa ("menyukai"), bukan perbandingan dua hal berbeda.',
+          trap: 'Tidak semua kata <em>like</em> adalah Simile!'
+        },
+        {
+          id: 27, ch: 'ch2', chLabel: 'Bab 02 • Figurative HOTS', type: 'Contextual Idiom',
+          q: 'Failing the first audition felt awful, but it pushed Dira to train harder and win the national title. That failure was _______.',
+          opts: ['the last straw', 'a blessing in disguise', 'under the weather', 'costing an arm and a leg', 'letting the cat out of the bag'],
+          ans: 1,
+          exp: 'Kejadian yang awalnya terasa buruk tetapi berujung mendatangkan kesuksesan disebut <strong>a blessing in disguise</strong>.',
+          trap: '<em>The last straw</em> berarti masalah terakhir yang menghabiskan kesabaran.'
+        },
+        {
+          id: 28, ch: 'ch2', chLabel: 'Bab 02 • Figurative HOTS', type: 'Dramatic Irony',
+          q: 'In a mystery play, the audience sees the thief hide behind the curtain, while the detective walks in thinking the room is empty. This is...',
+          opts: ['Verbal irony', 'Situational irony', 'Dramatic irony', 'Oxymoron', 'Onomatopoeia'],
+          ans: 2,
+          exp: 'Ketika penonton/pembaca mengetahui fakta tersembunyi sementara tokoh cerita tidak mengetahuinya, itu adalah <strong>Dramatic Irony</strong>.',
+          trap: 'Jangan tertukar dengan <em>Situational Irony</em>.'
+        },
+        {
+          id: 29, ch: 'ch2', chLabel: 'Bab 02 • Figurative HOTS', type: 'Lyric Interpretation',
+          q: 'In "The more I hold on, the more I lose," what figurative device and meaning are expressed?',
+          opts: [
+            'Hyperbole; owning too many items',
+            'Paradox; clinging too tightly can actually cause you to lose someone or something',
+            'Alliteration; repeating initial vowels',
+            'Onomatopoeia; sound of falling',
+            'Simile; comparing love to a chain'
+          ],
+          ans: 1,
+          exp: 'Pernyataan kontradiktif yang mengandung kebenaran mendalam disebut <strong>Paradox</strong>.',
+          trap: 'Ini berupa pernyataan kalimat utuh (Paradox), bukan frasa 2 kata (Oxymoron).'
+        },
+        {
+          id: 30, ch: 'ch3', chLabel: 'Bab 03 • Narrative HOTS', type: 'Reported Speech',
+          q: 'Convert into reported speech: Arin whispered, "I have never played this melody before."',
+          opts: [
+            'Arin whispered that she has never played that melody before.',
+            'Arin whispered that she had never played that melody before.',
+            'Arin whispered that I had never played that melody before.',
+            'Arin whispered that she never plays that melody before.',
+            'Arin whispered that she was never playing that melody before.'
+          ],
+          ans: 1,
+          exp: 'Karena reporting verb lampau (<em>whispered</em>), terjadi backshift dari Present Perfect (<em>have played</em>) menjadi Past Perfect (<em>had played</em>), serta <em>this → that</em>.',
+          trap: 'Opsi A lupa melakukan backshift dari <em>have</em> ke <em>had</em>.'
+        },
+        {
+          id: 31, ch: 'ch3', chLabel: 'Bab 03 • Narrative HOTS', type: 'Passage Analysis',
+          passage: '"The building had been empty for years, and its walls seemed to whisper forgotten stories. When the clock struck twelve, Arin played the final note. The shadow smiled and slowly disappeared."',
+          q: 'Based on "The Last Melody" excerpt, which analysis is accurate?',
+          opts: [
+            'Mood: Cheerful; Device: Hyperbole',
+            'Mood: Mysterious & suspenseful; Device: Personification ("walls seemed to whisper")',
+            'Mood: Comedic; Device: Alliteration',
+            'POV: First person; Conflict: Character vs Technology',
+            'Stage: Orientation; Theme: Greed'
+          ],
+          ans: 1,
+          exp: 'Teater kosong di tengah malam membangun <strong>mood misterius & menegangkan</strong>, dan <em>"walls seemed to whisper"</em> adalah <strong>Personification</strong>.',
+          trap: 'Sudut pandangnya adalah orang ketiga (<em>Arin</em>), bukan orang pertama.'
+        },
+        {
+          id: 32, ch: 'ch3', chLabel: 'Bab 03 • Narrative HOTS', type: 'Reported Imperative',
+          q: 'Change into reported speech: The teacher warned the class, "Don\'t open the exam booklet yet."',
+          opts: [
+            'The teacher warned the class don\'t open the exam booklet yet.',
+            'The teacher warned the class not to open the exam booklet yet.',
+            'The teacher warned the class to not opened the exam booklet yet.',
+            'The teacher warned the class didn\'t open the exam booklet yet.',
+            'The teacher warned the class not opening the exam booklet yet.'
+          ],
+          ans: 1,
+          exp: 'Kalimat larangan langsung (<em>"Don\'t + V1"</em>) diubah menjadi <strong>warned/told + object + not to + V1</strong> (<em>not to open</em>).',
+          trap: 'Kata <em>don\'t</em> tidak boleh tetap muncul di kalimat tidak langsung.'
+        },
+        {
+          id: 33, ch: 'ch3', chLabel: 'Bab 03 • Narrative HOTS', type: 'Literary Device',
+          q: 'In a story, a locked rusty birdcage represents the protagonist\'s fear of leaving home. Which device is used?',
+          opts: ['Flashback', 'Symbolism', 'Onomatopoeia', 'Second-person POV', 'Direct characterization'],
+          ans: 1,
+          exp: '<strong>Symbolism</strong> terjadi ketika objek nyata (sangkar berkarat terkunci) melambangkan gagasan abstrak yang lebih dalam (ketakutan keluar rumah).',
+          trap: '<em>Imagery</em> hanya deskripsi pancaindra tanpa makna simbolis.'
+        },
+        {
+          id: 34, ch: 'ch3', chLabel: 'Bab 03 • Narrative HOTS', type: 'Narrative Vocab',
+          q: 'The villagers were _______ when the ancient crown suddenly _______ into thin air.',
+          opts: ['generous / concealed', 'astonished / vanished', 'reluctant / triumphed', 'deceitful / forgave', 'miserable / hesitated'],
+          ans: 1,
+          exp: 'Penduduk merasa sangat takjub/terkejut (<strong>astonished</strong>) ketika mahkota kuno tiba-tiba lenyap menghilang (<strong>vanished</strong>).',
+          trap: 'Periksa kesesuaian makna kedua kata dari Vocabulary Bank Bab 03.'
+        },
+        {
+          id: 35, ch: 'ch4', chLabel: 'Bab 04 • Reading HOTS', type: 'Distractor Radar',
+          q: 'Why are Reading Comprehension options containing extreme words like "always", "never", "only", or "everyone" usually WRONG?',
+          opts: [
+            'Because grammar rules forbid those words',
+            'Because extreme absolute claims rarely have 100% proof in the passage',
+            'Because they always signal the main idea',
+            'Because they only appear in poetry',
+            'Because they are synonyms for moral values'
+          ],
+          ans: 1,
+          exp: 'Kata-kata absolut seperti <em>always, never, only, everyone</em> hampir selalu merupakan jebakan <strong>Extreme Statement</strong> yang sulit dibuktikan mutlak dari teks.',
+          trap: 'Selalu cari bukti tekstual yang spesifik sebelum memilih pernyataan ekstrem.'
+        },
+        {
+          id: 36, ch: 'ch4', chLabel: 'Bab 04 • Reading HOTS', type: 'Question Cue',
+          q: 'When a question asks: "What can be inferred from paragraph 2?", what must you do?',
+          opts: [
+            'Copy the very first sentence of the text',
+            'Choose an unsupported outside assumption',
+            'Draw a logical conclusion backed by clues/evidence in paragraph 2',
+            'Pick the shortest answer choice',
+            'Look for an antonym of the author\'s name'
+          ],
+          ans: 2,
+          exp: 'Kata kunci <strong>"inferred" / "implies"</strong> menuntut kesimpulan logis tersirat yang didukung bukti dari paragraf tersebut.',
+          trap: 'Hindari asumsi liar tanpa petunjuk teks (<em>unsupported assumption</em>).'
+        },
+        {
+          id: 37, ch: 'ch4', chLabel: 'Bab 04 • Reading HOTS', type: 'Genre Matrix',
+          q: 'What is the main structural difference between a Biography and a Narrative text?',
+          opts: [
+            'Biography uses Future Tense; Narrative uses Present Tense',
+            'Biography follows factual life stages (Orientation, Events, Reorientation); Narrative centers on conflict (Orientation, Complication, Resolution)',
+            'Biography always has a supernatural climax; Narrative never has characters',
+            'Biography is purely fictional; Narrative is always a scientific report',
+            'Both texts forbid figurative language'
+          ],
+          ans: 1,
+          exp: '<strong>Biography</strong> disusun berdasarkan perjalanan hidup nyata (<em>Orientation → Events → Reorientation</em>), sedangkan <strong>Narrative</strong> berpusat pada konflik (<em>Orientation → Complication → Resolution</em>).',
+          trap: 'Keduanya sama-sama dominan memakai Past Tense dan boleh memuat pesan moral.'
+        },
+        {
+          id: 38, ch: 'ch4', chLabel: 'Bab 04 • Reading HOTS', type: 'Logical Prediction',
+          passage: '"Whenever storm sirens sounded, Maya immediately grabbed her emergency kit and guided her younger brothers to higher ground, remaining calm even during blackouts."',
+          q: 'What will Maya MOST LIKELY do if a severe flood warning is issued tonight?',
+          opts: [
+            'Ignore the siren and stay near the river',
+            'Panic and leave her brothers behind',
+            'Calmly take her emergency kit and lead her brothers to higher ground',
+            'Wait until water floods the roof before acting',
+            'Blame the weather forecast for the rain'
+          ],
+          ans: 2,
+          exp: 'Berdasarkan kebiasaan dan bukti karakter di teks, prediksi paling logis adalah Maya akan dengan tenang membawa tas darurat dan mengevakuasi adik-adiknya ke tempat tinggi.',
+          trap: 'Soal prediksi harus selalu konsisten dengan bukti tindakan tokoh di teks.'
+        },
+        {
+          id: 39, ch: 'ch4', chLabel: 'Bab 04 • Reading HOTS', type: 'Author Intention',
+          q: 'An author writes a story about two rival students who cooperate during a library fire to save rare books. What is the author\'s primary intention?',
+          opts: [
+            'To sell fire extinguishers to schools',
+            'To entertain readers while communicating the moral value of teamwork over rivalry',
+            'To provide a scientific manual on combustion',
+            'To write a factual biography of a firefighter',
+            'To discourage students from visiting libraries'
+          ],
+          ans: 1,
+          exp: 'Cerita naratif bertujuan menghibur pembaca (<em>entertain</em>) sekaligus menyampaikan nilai moral tentang pentingnya kerja sama di atas persaingan.',
+          trap: 'Opsi A adalah iklan/persuasif, dan Opsi C adalah teks eksplanasi ilmiah.'
+        },
+        {
+          id: 40, ch: 'ch4', chLabel: 'Bab 04 • Reading HOTS', type: 'Distractor Identification',
+          q: 'In an exam question, an option starts with a true fact from paragraph 1, but ends with a false detail that contradicts paragraph 2. Which distractor trap is this?',
+          opts: ['Too broad', 'Half-true trap', 'Correct inference', 'Pronoun reference', 'Main idea'],
+          ans: 1,
+          exp: 'Opsi yang menggabungkan fakta benar di bagian awal dengan informasi salah di bagian akhir disebut <strong>Half-True Trap</strong>.',
+          trap: 'Jangan berhenti membaca opsi hanya karena awal kalimatnya terdengar benar!'
+        }
+      ];
+
+      /* ---------------------------------------------------------
+         5. APPLICATION STATE & APPS SCRIPT CONFIG (XI-7 TO XI-12)
+      ---------------------------------------------------------- */
+      var VALID_CLASSES = ['XI-7', 'XI-8', 'XI-9', 'XI-10', 'XI-11', 'XI-12'];
+      var STORAGE_KEY = 'lingoquest_xi_arena_v4';
+      var SESSION_KEY = 'lingoquest_xi_session_v5';
+      var PENDING_KEY = 'lingoquest_xi_pending_v5';
+      var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzrBn0Ni-lLx3QSoGT7iPf0uwAgsDjDSWty9xtnl4gtT1aDxR8uxvcqkUZaOkluWHMDfw/exec';
+      
+
+      var state = {
+        profile: null, // { name, absen, className, avatarId }
+        xp: 0,
+        bestStreak: 0,
+        masteredCards: [],
+        xpClaimed: {},
+        activeChapter: 'ch1'
+      };
+
+      var fcIndex = 0;
+      var fcFlipped = false;
+
+      var quiz = {
+        attemptId: '',
+        questions: [],
+        idx: 0,
+        correct: 0,
+        streak: 0,
+        xpGained: 0,
+        answered: false,
+        byChapter: {},
+        lastPayload: null
+      };
+
+      var leaderboardState = {
+        rows: [],
+        filterClass: 'ALL',
+        searchTerm: ''
+      };
+
+      function getAvatarObj(id) {
+        for (var i = 0; i < AVATARS.length; i++) {
+          if (AVATARS[i].id === id) return AVATARS[i];
+        }
+        return AVATARS[0];
+      }
+
+      function scrollToElement(el) {
+        if (!el) return;
+        try {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } catch (e) {
+          window.scrollTo(0, el.offsetTop);
+        }
+      }
+
+      function loadSavedState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              state.xp = Number(parsed.xp) || 0;
+              state.bestStreak = Number(parsed.bestStreak) || 0;
+              state.masteredCards = Array.isArray(parsed.masteredCards) ? parsed.masteredCards : [];
+              state.activeChapter = parsed.activeChapter || 'ch1';
+              state.xpClaimed = (parsed.xpClaimed && typeof parsed.xpClaimed === 'object') ? parsed.xpClaimed : {};
+              if (parsed.profile && parsed.profile.name && parsed.profile.absen && VALID_CLASSES.indexOf(parsed.profile.className) !== -1) {
+                state.profile = parsed.profile;
+              }
+            }
+          }
+        } catch (e) {
+          // Ignore storage error
+        }
+      }
+
+      function saveSavedState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage error
+        }
+      }
+
+      var toastTimer = null;
+      function showToast(message, icon) {
+        var box = document.getElementById('toast-box');
+        document.getElementById('toast-text').textContent = message;
+        document.getElementById('toast-icon').textContent = icon || '✨';
+        box.classList.remove('hidden');
+        box.classList.add('flex');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          box.classList.add('hidden');
+          box.classList.remove('flex');
+        }, 2800);
+      }
+
+      /* ---------------------------------------------------------
+         6. ONBOARDING GATE LOGIC
+      ---------------------------------------------------------- */
+      var chosenClass = '';
+      var chosenAvatar = 'bear';
+
+      function renderOnboardingOptions() {
+        var pills = document.querySelectorAll('.cls-pill');
+        for (var i = 0; i < pills.length; i++) {
+          var btn = pills[i];
+          var cls = btn.getAttribute('data-cls');
+          btn.setAttribute('aria-pressed', cls === chosenClass ? 'true' : 'false');
+          if (cls === chosenClass) {
+            btn.className = 'cls-pill py-2.5 rounded-2xl border-2 border-sage bg-sage text-white font-extrabold text-sm transition cursor-pointer shadow-cozy-sm';
+          } else {
+            btn.className = 'cls-pill py-2.5 rounded-2xl border-2 border-slate-200 bg-cream hover:bg-butter/60 font-extrabold text-sm text-ink transition cursor-pointer';
+          }
+        }
+
+        var avGrid = document.getElementById('avatar-picker-grid');
+        var html = '';
+        for (var j = 0; j < AVATARS.length; j++) {
+          var av = AVATARS[j];
+          var selected = av.id === chosenAvatar;
+          html += '<button type="button" data-av="' + av.id + '" aria-label="Avatar ' + av.name + '" aria-pressed="' + selected + '" class="av-choice p-2.5 rounded-2xl border-2 transition flex flex-col items-center gap-1.5 cursor-pointer ' + (selected ? 'border-sage bg-butter/60 shadow-cozy-sm' : 'border-slate-200 bg-white hover:bg-cream') + '">';
+          html += '<div class="w-12 h-12 rounded-2xl ' + av.bg + ' p-1">' + av.svg + '</div>';
+          html += '<span class="text-[11px] font-extrabold text-ink text-center leading-tight">' + av.name + '</span>';
+          html += '</button>';
+        }
+        avGrid.innerHTML = html;
+
+        var avBtns = document.querySelectorAll('.av-choice');
+        for (var k = 0; k < avBtns.length; k++) {
+          avBtns[k].addEventListener('click', function () {
+            chosenAvatar = this.getAttribute('data-av');
+            renderOnboardingOptions();
+          });
+        }
+      }
+
+      function bindOnboardingEvents() {
+        var pills = document.querySelectorAll('.cls-pill');
+        for (var i = 0; i < pills.length; i++) {
+          pills[i].addEventListener('click', function () {
+            chosenClass = this.getAttribute('data-cls');
+            document.getElementById('err-class').classList.add('hidden');
+            renderOnboardingOptions();
+          });
+        }
+
+        document.getElementById('onboarding-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var nameVal = document.getElementById('input-name').value.trim();
+          var isValidClass = VALID_CLASSES.indexOf(chosenClass) !== -1;
+
+          document.getElementById('err-name').classList.toggle('hidden', nameVal.length > 0);
+          document.getElementById('err-class').classList.toggle('hidden', isValidClass);
+
+          var absenVal = parseInt(document.getElementById('input-absen').value, 10);
+          var okAbsen = absenVal >= 1 && absenVal <= 45;
+          document.getElementById('err-absen').classList.toggle('hidden', okAbsen);
+          if (!nameVal || !isValidClass || !okAbsen) return;
+
+          if (state.profile && (state.profile.name !== nameVal || state.profile.className !== chosenClass || state.profile.absen !== absenVal)) {
+            clearQuizSession(); state.xp = 0; state.bestStreak = 0; state.masteredCards = []; state.xpClaimed = {}; state.activeChapter = "ch1";
+            document.getElementById("quiz-active-card").classList.add("hidden"); document.getElementById("quiz-results-card").classList.add("hidden"); document.getElementById("quiz-start-card").classList.remove("hidden");
+          }
+          state.profile = {
+            name: nameVal,
+            absen: absenVal,
+            className: chosenClass,
+            avatarId: chosenAvatar
+          };
+          saveSavedState();
+          openMainDashboard();
+        });
+
+        document.getElementById('btn-change-profile').addEventListener('click', function () {
+          if (state.profile) {
+            document.getElementById('input-name').value = state.profile.name;
+            document.getElementById('input-absen').value = state.profile.absen || '';
+            chosenClass = state.profile.className;
+            chosenAvatar = state.profile.avatarId || 'bear';
+            renderOnboardingOptions();
+          }
+          document.getElementById('main-dashboard').classList.add('hidden');
+          document.getElementById('onboarding-screen').classList.remove('hidden');
+        });
+      }
+
+      /* ---------------------------------------------------------
+         7. MAIN DASHBOARD, STUDY ZONE & FLASHCARDS
+      ---------------------------------------------------------- */
+      function updateHUD() {
+        if (!state.profile) return;
+        var av = getAvatarObj(state.profile.avatarId);
+        document.getElementById('hud-avatar').innerHTML = av.svg;
+        document.getElementById('banner-mascot').innerHTML = av.svg;
+        document.getElementById('lobby-mascot').innerHTML = av.svg;
+        document.getElementById('hud-name').textContent = state.profile.name;
+        document.getElementById('banner-student-name').textContent = state.profile.name.split(' ')[0];
+        document.getElementById('hud-class').textContent = state.profile.className + ' • Absen ' + state.profile.absen;
+        document.getElementById('hud-xp').textContent = state.xp;
+        document.getElementById('hud-streak').textContent = state.bestStreak;
+      }
+
+      function renderFlashcard() {
+        var card = FLASHCARDS[fcIndex];
+        var isMastered = state.masteredCards.indexOf(fcIndex) !== -1;
+
+        document.getElementById('fc-tag').textContent = card.tag + ' (' + (fcIndex + 1) + '/' + FLASHCARDS.length + ')';
+        document.getElementById('fc-front-text').textContent = card.front;
+        document.getElementById('fc-back-title').textContent = card.title;
+        document.getElementById('fc-back-detail').textContent = card.detail;
+        document.getElementById('fc-mastered-count').textContent = state.masteredCards.length;
+        document.getElementById('fc-total-count').textContent = FLASHCARDS.length;
+
+        document.getElementById('fc-front-view').classList.toggle('hidden', fcFlipped);
+        document.getElementById('fc-back-view').classList.toggle('hidden', !fcFlipped);
+
+        var masterBtn = document.getElementById('fc-master-btn');
+        if (isMastered) {
+          masterBtn.textContent = '★ Sudah Hafal';
+          masterBtn.className = 'py-2.5 px-3 rounded-xl bg-skysoft text-ink border border-sky-300 font-extrabold text-xs sm:text-sm btn-cozy cursor-pointer';
+        } else {
+          masterBtn.textContent = '✓ Tandai Hafal';
+          masterBtn.className = 'py-2.5 px-3 rounded-xl bg-sage text-white font-extrabold text-xs sm:text-sm btn-cozy cursor-pointer shadow-cozy-sm';
+        }
+      }
+
+      function renderStudyChapter(chKey, shouldScroll) {
+        state.activeChapter = chKey;
+        saveSavedState();
+
+        var chPills = document.querySelectorAll('.ch-pill');
+        for (var i = 0; i < chPills.length; i++) {
+          var p = chPills[i];
+          var isAct = p.getAttribute('data-ch') === chKey;
+          p.className = isAct
+            ? 'ch-pill px-4 py-2.5 rounded-full border border-sage bg-sage text-white font-display font-bold text-sm whitespace-nowrap cursor-pointer shadow-cozy-sm'
+            : 'ch-pill px-4 py-2.5 rounded-full border border-slate-200 bg-white text-ink font-display font-bold text-sm whitespace-nowrap cursor-pointer hover:bg-butter/50';
+        }
+
+        document.getElementById('chapter-content-container').innerHTML = CHAPTER_VIEWS[chKey] || CHAPTER_VIEWS.ch1;
+        if (shouldScroll) {
+          scrollToElement(document.getElementById('study-anchor'));
+        }
+      }
+
+      function switchMainTab(tabName) {
+        var isStudy = tabName === 'study';
+        document.getElementById('panel-study').classList.toggle('hidden', !isStudy);
+        document.getElementById('panel-quiz').classList.toggle('hidden', isStudy);
+
+        document.getElementById('tab-btn-study').className = isStudy
+          ? 'py-2.5 px-3 rounded-xl font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-pointer bg-sage text-white shadow-cozy-sm'
+          : 'py-2.5 px-3 rounded-xl font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-pointer text-slate-600 hover:bg-cream';
+
+        document.getElementById('tab-btn-quiz').className = !isStudy
+          ? 'py-2.5 px-3 rounded-xl font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-pointer bg-sage text-white shadow-cozy-sm'
+          : 'py-2.5 px-3 rounded-xl font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-pointer text-slate-600 hover:bg-cream';
+      }
+
+      function openMainDashboard() {
+        document.getElementById('onboarding-screen').classList.add('hidden');
+        document.getElementById('main-dashboard').classList.remove('hidden');
+        updateHUD();
+        renderFlashcard();
+        renderStudyChapter(state.activeChapter, false);
+        switchMainTab('study');
+        flushPendingSubmissions();
+        restoreQuizSession();
+      }
+
+      /* ---------------------------------------------------------
+         8. 40-QUESTION PRACTICE QUIZ ENGINE & APPS SCRIPT SYNC
+      ---------------------------------------------------------- */
+      function shuffleList(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function newAttemptId() {
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      }
+
+      function remapTrapLetters(text, order) {
+        if (!text) return text;
+        var L = 'ABCDE';
+        return text.replace(/([Oo]psi\s+)([A-E](?:(?:\s*,\s*(?:dan\s+)?|\s+dan\s+|\s*[\u2013-]\s*)[A-E])*)/g, function (m, pre, list) {
+          var old = list.match(/[A-E]/g).map(function (c) { return L.indexOf(c); });
+          if (/[\u2013-]/.test(list) && old.length === 2) {
+            var a = old[0], b = old[1];
+            old = [];
+            for (var i = a; i <= b; i++) old.push(i);
+          }
+          var nl = old.map(function (o) { return L[order.indexOf(o)]; }).sort();
+          var out = nl.length === 1 ? nl[0]
+            : nl.length === 2 ? nl[0] + ' dan ' + nl[1]
+            : nl.slice(0, -1).join(', ') + ', dan ' + nl[nl.length - 1];
+          return pre + out;
+        });
+      }
+
+      function buildShuffledQuizDeck() {
+        var shuffledQs = shuffleList(QUIZ_QUESTIONS);
+        return shuffledQs.map(function (q) {
+          var order = shuffleList([0, 1, 2, 3, 4]);
+          var newOpts = order.map(function (idx) { return q.opts[idx]; });
+          var newAns = order.indexOf(q.ans);
+          return {
+            id: q.id,
+            ch: q.ch,
+            chLabel: q.chLabel,
+            type: q.type,
+            passage: q.passage || '',
+            q: q.q,
+            opts: newOpts,
+            ans: newAns,
+            order: order,
+            exp: q.exp,
+            trap: remapTrapLetters(q.trap, order)
+          };
+        });
+      }
+
+      function saveQuizSession() {
+        try {
+          localStorage.setItem(SESSION_KEY, JSON.stringify({
+            profileKey: state.profile ? (state.profile.name + '|' + state.profile.className + '|' + state.profile.absen) : '',
+            quiz: quiz
+          }));
+        } catch (e) {
+          // Ignore storage error
+        }
+      }
+
+      function clearQuizSession() {
+        try {
+          localStorage.removeItem(SESSION_KEY);
+        } catch (e) {
+          // Ignore storage error
+        }
+      }
+
+      function restoreQuizSession() {
+        try {
+          var raw = localStorage.getItem(SESSION_KEY);
+          if (!raw || !state.profile) return;
+          var saved = JSON.parse(raw);
+          var curKey = state.profile.name + '|' + state.profile.className + '|' + state.profile.absen;
+          if (saved && saved.profileKey === curKey && saved.quiz && Array.isArray(saved.quiz.questions) && saved.quiz.questions.length === 40) {
+            if (saved.quiz.idx < saved.quiz.questions.length) {
+              quiz = saved.quiz;
+              var previousChoice = quiz.answered ? quiz.chosenIdx : null;
+              switchMainTab('quiz');
+              document.getElementById('quiz-start-card').classList.add('hidden');
+              document.getElementById('quiz-results-card').classList.add('hidden');
+              document.getElementById('quiz-active-card').classList.remove('hidden');
+              renderCurrentQuestion();
+              if (previousChoice !== null) handleOptionSelect(previousChoice, true);
+              showToast('Sesi latihan 40 soal dilanjutkan!', '🔄');
+            }
+          }
+        } catch (e) {
+          // Ignore restore error
+        }
+      }
+
+      function start40Quiz() {
+        quiz = {
+          attemptId: newAttemptId(),
+          answers: {},
+          questions: buildShuffledQuizDeck(),
+          idx: 0,
+          correct: 0,
+          streak: 0,
+          xpGained: 0,
+          answered: false,
+          byChapter: {
+            ch1: { label: 'Bab 01 • Biography', total: 0, correct: 0 },
+            ch2: { label: 'Bab 02 • Figurative Language', total: 0, correct: 0 },
+            ch3: { label: 'Bab 03 • Narrative Text', total: 0, correct: 0 },
+            ch4: { label: 'Bab 04 • Reading HOTS', total: 0, correct: 0 }
+          },
+          lastPayload: null
+        };
+
+        for (var i = 0; i < quiz.questions.length; i++) {
+          var ch = quiz.questions[i].ch;
+          if (quiz.byChapter[ch]) quiz.byChapter[ch].total++;
+        }
+
+        saveQuizSession();
+        document.getElementById('quiz-start-card').classList.add('hidden');
+        document.getElementById('quiz-results-card').classList.add('hidden');
+        document.getElementById('quiz-active-card').classList.remove('hidden');
+        renderCurrentQuestion();
+        scrollToElement(document.getElementById('quiz-active-card'));
+      }
+
+      function renderCurrentQuestion() {
+        var total = quiz.questions.length;
+        var item = quiz.questions[quiz.idx];
+        var letters = ['A', 'B', 'C', 'D', 'E'];
+
+        quiz.answered = false;
+        document.getElementById('q-progress-text').textContent = 'Soal ' + (quiz.idx + 1) + ' / ' + total;
+        document.getElementById('q-streak-pill').textContent = '🔥 Streak ' + quiz.streak;
+        document.getElementById('q-score-pill').textContent = '✓ ' + quiz.correct + ' Benar';
+        document.getElementById('q-progress-fill').style.width = (((quiz.idx + 1) / total) * 100) + '%';
+
+        document.getElementById('q-chapter-badge').textContent = item.chLabel;
+        document.getElementById('q-type-badge').textContent = item.type;
+
+        var passageBox = document.getElementById('q-passage-box');
+        if (item.passage) {
+          passageBox.classList.remove('hidden');
+          document.getElementById('q-passage-text').textContent = item.passage;
+        } else {
+          passageBox.classList.add('hidden');
+        }
+
+        document.getElementById('q-prompt-text').textContent = item.q;
+        document.getElementById('q-explanation-box').classList.add('hidden');
+
+        var optContainer = document.getElementById('q-options-container');
+        var html = '';
+        for (var i = 0; i < item.opts.length; i++) {
+          html += '<button type="button" data-opt="' + i + '" class="q-opt-btn w-full text-left p-3.5 rounded-2xl border border-slate-200 bg-white hover:bg-butter/45 hover:border-amber-300 transition flex items-start gap-3 cursor-pointer shadow-cozy-sm">';
+          html += '<span class="w-7 h-7 rounded-xl bg-cream border border-slate-300 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">' + letters[i] + '</span>';
+          html += '<span class="text-sm sm:text-base font-semibold text-ink leading-snug">' + item.opts[i] + '</span>';
+          html += '</button>';
+        }
+        optContainer.innerHTML = html;
+
+        var optBtns = document.querySelectorAll('.q-opt-btn');
+        for (var j = 0; j < optBtns.length; j++) {
+          optBtns[j].addEventListener('click', function () {
+            var chosenIdx = parseInt(this.getAttribute('data-opt'), 10);
+            handleOptionSelect(chosenIdx);
+          });
+        }
+      }
+
+      function handleOptionSelect(chosenIdx, restoring) {
+        if (quiz.answered) return;
+        quiz.answered = true;
+
+        var item = quiz.questions[quiz.idx];
+        quiz.chosenIdx = chosenIdx;
+        quiz.answers[item.id] = item.order[chosenIdx];
+        var isRight = chosenIdx === item.ans;
+        var letters = ['A', 'B', 'C', 'D', 'E'];
+
+        var optBtns = document.querySelectorAll('.q-opt-btn');
+        for (var i = 0; i < optBtns.length; i++) {
+          var btn = optBtns[i];
+          btn.disabled = true;
+          btn.classList.remove('hover:bg-butter/45', 'hover:border-amber-300', 'cursor-pointer');
+          if (i === item.ans) {
+            btn.classList.remove('bg-white', 'border-slate-200');
+            btn.classList.add('bg-sage/25', 'border-sage');
+          } else if (i === chosenIdx && !isRight) {
+            btn.classList.remove('bg-white', 'border-slate-200');
+            btn.classList.add('bg-pastelpink', 'border-coralsoft');
+          } else {
+            btn.classList.add('opacity-60');
+          }
+        }
+
+        if (!restoring) {
+        if (isRight) {
+          quiz.correct++;
+          quiz.streak++;
+          if (quiz.byChapter[item.ch]) quiz.byChapter[item.ch].correct++;
+          var earned = 100 + (quiz.streak >= 3 ? 25 : 0);
+          quiz.xpGained += earned;
+          state.xp += earned;
+          if (quiz.streak > state.bestStreak) state.bestStreak = quiz.streak;
+          saveSavedState();
+          updateHUD();
+        } else {
+          quiz.streak = 0;
+        }
+        }
+
+        document.getElementById('q-streak-pill').textContent = '🔥 Streak ' + quiz.streak;
+        document.getElementById('q-score-pill').textContent = '✓ ' + quiz.correct + ' Benar';
+
+        var expBox = document.getElementById('q-explanation-box');
+        expBox.classList.remove('hidden', 'bg-sage/15', 'border-sage/40', 'bg-pastelpink/65', 'border-pink-300');
+        if (isRight) {
+          expBox.classList.add('bg-sage/15', 'border-sage/40');
+        } else {
+          expBox.classList.add('bg-pastelpink/65', 'border-pink-300');
+        }
+
+        var mascotId = isRight ? 'squirrel' : 'bunny';
+        document.getElementById('q-feedback-mascot').innerHTML = getAvatarObj(mascotId).svg;
+        document.getElementById('q-feedback-heading').textContent = isRight
+          ? '🎉 Well done! (+' + (100 + (quiz.streak >= 3 ? 25 : 0)) + ' XP)'
+          : '💡 Kurang Tepat — Jawaban Benar: ' + letters[item.ans];
+        document.getElementById('q-feedback-body').innerHTML = item.exp;
+        document.getElementById('q-feedback-trap').innerHTML = '🔍 <strong>Exam Trap Tip:</strong> ' + item.trap;
+
+        var nextBtn = document.getElementById('btn-next-question');
+        nextBtn.textContent = (quiz.idx + 1 >= quiz.questions.length) ? 'Lihat Hasil & Leaderboard 🏆' : 'Soal Berikutnya →';
+        saveQuizSession();
+        scrollToElement(expBox);
+      }
+
+      /* ---------------------------------------------------------
+         9. APPS SCRIPT SYNC & FULL-COHORT LEADERBOARD
+      ---------------------------------------------------------- */
+      var sending = false;
+      function pendingList() { try { return JSON.parse(localStorage.getItem(PENDING_KEY) || '[]'); } catch(e) { return []; } }
+      function enqueuePendingSubmission(payload) {
+        var list = pendingList().filter(function(x){return x.attemptId !== payload.attemptId;});
+        list.push(payload); localStorage.setItem(PENDING_KEY, JSON.stringify(list));
+      }
+      async function requestJSON(url, options) {
+        var controller = new AbortController();
+        var timer = setTimeout(function(){controller.abort();}, 45000);
+        try { var res = await fetch(url, Object.assign({}, options, {signal:controller.signal}));
+          if (!res.ok) throw Error('HTTP '+res.status);
+          var data = await res.json(); if(data.status !== 'ok') throw Error(data.message || 'Server error'); return data;
+        } finally { clearTimeout(timer); }
+      }
+      async function flushPendingSubmissions() {
+        if(sending) return; sending = true;
+        var statusEl = document.getElementById('res-submit-status'), btn = document.getElementById('btn-resend');
+        try {
+          for (var item of pendingList()) {
+            try {
+              var result = await requestJSON(SCRIPT_URL, {method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(item)});
+              if(result.attemptId !== item.attemptId) throw Error('Konfirmasi tidak cocok');
+              localStorage.setItem(PENDING_KEY, JSON.stringify(pendingList().filter(function(x){return x.attemptId !== item.attemptId;})));
+              if(quiz.lastPayload && quiz.lastPayload.attemptId === item.attemptId) {statusEl.textContent='✅ Nilai terkonfirmasi tersimpan di Spreadsheet.';btn.classList.add('hidden');fetchCohortLeaderboard();}
+            } catch(e) { if(quiz.lastPayload && quiz.lastPayload.attemptId === item.attemptId) {statusEl.textContent='⚠️ Nilai belum terkonfirmasi. Tersimpan di perangkat; coba kirim ulang.';btn.classList.remove('hidden');} }
+          }
+        } finally { sending=false; }
+      }
+
+      function fetchCohortLeaderboard() {
+        var listBox = document.getElementById('lb-list-container');
+        var bannerBox = document.getElementById('lb-personal-banner');
+
+        if (!SCRIPT_URL) {
+          bannerBox.textContent = 'ℹ️ Leaderboard angkatan akan aktif otomatis setelah URL Google Apps Script diisi.';
+          listBox.innerHTML = '<div class="text-center py-5 text-xs text-slate-500">Belum terhubung ke Google Sheets.</div>';
+          return;
+        }
+
+        listBox.innerHTML = '<div class="text-center py-6 text-xs text-slate-500 font-bold">⏳ Memuat peringkat terbaru XI-7 s.d. XI-12...</div>';
+
+        var urlWithCacheBust = SCRIPT_URL + (SCRIPT_URL.indexOf('?') === -1 ? '?t=' : '&t=') + Date.now();
+        requestJSON(urlWithCacheBust)
+          .then(function (data) {
+            if (data && Array.isArray(data.leaderboard)) {
+              leaderboardState.rows = data.leaderboard;
+              renderLeaderboard();
+            } else {
+              listBox.innerHTML = '<div class="text-center py-5 text-xs text-slate-500">Belum ada data peringkat.</div>';
+            }
+          })
+          .catch(function () {
+            bannerBox.textContent = '⚠️ Gagal memuat leaderboard. Tekan tombol Refresh di atas.';
+            listBox.innerHTML = '<div class="text-center py-5 text-xs text-coralsoft font-bold">Koneksi bermasalah saat memuat peringkat.</div>';
+          });
+      }
+
+      function renderLeaderboard() {
+        var allRows = leaderboardState.rows;
+        var bannerBox = document.getElementById('lb-personal-banner');
+        var listBox = document.getElementById('lb-list-container');
+
+        if (!allRows || allRows.length === 0) {
+          bannerBox.textContent = '🌟 Kamu salah satu peserta pertama! Klik Refresh beberapa detik lagi.';
+          listBox.innerHTML = '<div class="text-center py-5 text-xs text-slate-500">Belum ada peserta lain yang tercatat.</div>';
+          return;
+        }
+
+        // Find current student's overall rank & class rank
+        var overallRank = -1;
+        var classRank = -1;
+        var classCount = 0;
+
+        for (var i = 0; i < allRows.length; i++) {
+          var r = allRows[i];
+          var isMe = state.profile &&
+            r.kelas === state.profile.className &&
+            Number(r.absen) === Number(state.profile.absen);
+
+          if (state.profile && r.kelas === state.profile.className) {
+            classCount++;
+            if (isMe && classRank === -1) classRank = classCount;
+          }
+          if (isMe && overallRank === -1) {
+            overallRank = i + 1;
+          }
+        }
+
+        if (overallRank !== -1) {
+          bannerBox.innerHTML =
+            '🏅 Posisimu: <strong>Peringkat #' + overallRank + '</strong> dari <strong>' + allRows.length + ' siswa</strong> angkatan ' +
+            '(<strong>Peringkat #' + classRank + '</strong> dari ' + classCount + ' di <strong>' + state.profile.className + '</strong>).';
+        } else {
+          bannerBox.textContent = '📊 Total ' + allRows.length + ' siswa XI-7 s.d. XI-12 tercatat. Klik Refresh jika nilaimu baru saja masuk.';
+        }
+
+        // Apply class filter & search query
+        var q = leaderboardState.searchTerm.toLowerCase().trim();
+        var filtered = [];
+        for (var j = 0; j < allRows.length; j++) {
+          var item = allRows[j];
+          if (leaderboardState.filterClass !== 'ALL' && item.kelas !== leaderboardState.filterClass) continue;
+          if (q) {
+            var hay = (item.nama + ' ' + item.kelas + ' absen ' + item.absen).toLowerCase();
+            if (hay.indexOf(q) === -1) continue;
+          }
+          filtered.push({
+            globalRank: j + 1,
+            data: item
+          });
+        }
+
+        if (filtered.length === 0) {
+          listBox.innerHTML = '<div class="text-center py-6 text-xs text-slate-500 font-semibold">Tidak ada nama siswa yang cocok dengan filter/pencarian.</div>';
+          return;
+        }
+
+        var html = '';
+        for (var k = 0; k < filtered.length; k++) {
+          var entry = filtered[k];
+          var row = entry.data;
+          var rankNum = entry.globalRank;
+          var isCurrentUser = state.profile &&
+            row.kelas === state.profile.className &&
+            Number(row.absen) === Number(state.profile.absen);
+
+          var badge = '#' + rankNum;
+          if (rankNum === 1) badge = '🥇';
+          else if (rankNum === 2) badge = '🥈';
+          else if (rankNum === 3) badge = '🥉';
+
+          var cardStyle = isCurrentUser
+            ? 'bg-butter/75 border-amber-400 shadow-cozy-sm'
+            : 'bg-cream/80 border-slate-200';
+
+          html += '<div class="p-3 rounded-2xl border ' + cardStyle + ' flex items-center justify-between gap-2.5">';
+          html += '  <div class="flex items-center gap-2.5 min-w-0">';
+          html += '    <div class="w-8 h-8 rounded-xl bg-white border border-slate-200 font-display font-bold text-xs flex items-center justify-center shrink-0">' + badge + '</div>';
+          html += '    <div class="min-w-0">';
+          html += '      <div class="font-extrabold text-xs sm:text-sm text-ink truncate">' + escapeHtml(row.nama) + (isCurrentUser ? ' <span class="text-[10px] px-1.5 py-0.5 rounded bg-sage text-white ml-1">KAMU</span>' : '') + '</div>';
+          html += '      <div class="text-[11px] font-bold text-slate-500">' + escapeHtml(row.kelas) + '' + '</div>';
+          html += '    </div>';
+          html += '  </div>';
+          html += '  <div class="text-right shrink-0">';
+          html += '    <div class="font-display font-bold text-base sm:text-lg text-ink">' + row.nilai + '</div>';
+          html += '    <div class="text-[10px] font-bold text-sagedark">' + row.benar + '/40 benar</div>';
+          html += '  </div>';
+          html += '</div>';
+        }
+        listBox.innerHTML = html;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function submitScoreToAppsScript(payload) {
+        var statusEl = document.getElementById('res-submit-status');
+        try { enqueuePendingSubmission(payload); } catch(e) { statusEl.textContent='⚠️ Penyimpanan perangkat gagal. Salin laporan dan hubungi guru.'; document.getElementById('btn-resend').classList.remove('hidden'); return; }
+        statusEl.textContent='⏳ Menunggu konfirmasi server...';
+        document.getElementById('btn-resend').classList.remove('hidden');
+        flushPendingSubmissions();
+      }
+
+      function getWeakestChapter() {
+        var keys = ['ch1', 'ch2', 'ch3', 'ch4'];
+        var weakestKey = 'ch1';
+        var lowestPct = 101;
+        for (var i = 0; i < keys.length; i++) {
+          var k = keys[i];
+          var info = quiz.byChapter[k];
+          if (info && info.total > 0) {
+            var pct = (info.correct / info.total) * 100;
+            if (pct < lowestPct) {
+              lowestPct = pct;
+              weakestKey = k;
+            }
+          }
+        }
+        return {
+          key: weakestKey,
+          label: quiz.byChapter[weakestKey].label,
+          pct: Math.round(lowestPct)
+        };
+      }
+
+      function finishQuiz() {
+        var total = quiz.questions.length;
+        var wrong = total - quiz.correct;
+        var finalScore = Math.round((quiz.correct / total) * 100);
+        var firstName = state.profile.name.split(' ')[0];
+
+        document.getElementById('quiz-active-card').classList.add('hidden');
+        document.getElementById('quiz-results-card').classList.remove('hidden');
+
+        var rankTitle = 'Rising English Learner';
+        var trophy = '🌱';
+        if (finalScore >= 90) {
+          rankTitle = 'Grand Lingo Champion';
+          trophy = '🏆';
+        } else if (finalScore >= 85) {
+          rankTitle = 'Advanced English Ace';
+          trophy = '🥇';
+        } else if (finalScore >= 70) {
+          rankTitle = 'Grammar & Reading Explorer';
+          trophy = '✨';
+        }
+
+        document.getElementById('res-trophy').textContent = trophy;
+        document.getElementById('res-rank').textContent = rankTitle;
+        document.getElementById('res-identity').textContent =
+          state.profile.name + ' • ' + state.profile.className + ' • Absen ' + state.profile.absen;
+        document.getElementById('res-score').textContent = finalScore;
+        document.getElementById('res-accuracy').textContent = quiz.correct + 'B / ' + wrong + 'S';
+        document.getElementById('res-xp').textContent = '+' + quiz.xpGained;
+
+        // Motivational Retry Gate (< 85) vs Mastery Celebration (>= 85)
+        var motiBox = document.getElementById('res-motivation-box');
+        var motiActions = document.getElementById('res-moti-actions');
+        motiBox.classList.remove('bg-pastelpink/70', 'border-pink-300', 'bg-sage/15', 'border-sage/40');
+
+        if (finalScore < 85) {
+          var weak = getWeakestChapter();
+          motiBox.classList.add('bg-pastelpink/70', 'border-pink-300');
+          document.getElementById('res-moti-mascot').innerHTML = getAvatarObj('bunny').svg;
+          document.getElementById('res-moti-title').textContent = 'Tetap Semangat, ' + firstName + '! Yuk Coba Ulang 💪';
+          document.getElementById('res-moti-text').innerHTML =
+            'Nilaimu saat ini <strong>' + finalScore + '</strong> (target minimal <strong>85</strong>). Bagian yang paling perlu diperkuat adalah <strong>' + weak.label + ' (' + weak.pct + '%)</strong>. Baca sebentar materinya lalu coba ulang untuk menaikkan peringkatmu di Leaderboard!';
+          motiActions.innerHTML =
+            '<button type="button" id="moti-retry-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-sage hover:bg-sagedark text-white font-display font-bold text-xs sm:text-sm shadow-cozy-sm btn-cozy cursor-pointer">🔄 Coba Ulang Sekarang (Target ≥ 85)</button>' +
+            '<button type="button" id="moti-study-weak-btn" class="py-2.5 px-4 rounded-xl bg-white border border-slate-300 text-ink font-display font-bold text-xs sm:text-sm btn-cozy cursor-pointer">📖 Pelajari ' + weak.label.split('•')[0].trim() + '</button>';
+
+          document.getElementById('moti-retry-btn').addEventListener('click', start40Quiz);
+          document.getElementById('moti-study-weak-btn').addEventListener('click', function () {
+            switchMainTab('study');
+            renderStudyChapter(weak.key, true);
+          });
+        } else {
+          motiBox.classList.add('bg-sage/15', 'border-sage/40');
+          document.getElementById('res-moti-mascot').innerHTML = getAvatarObj('squirrel').svg;
+          document.getElementById('res-moti-title').textContent = 'Luar Biasa, ' + firstName + '! Target 85+ Terlampaui 🎉';
+          document.getElementById('res-moti-text').innerHTML =
+            'Selamat! Kamu berhasil meraih nilai <strong>' + finalScore + '/100</strong>. Cek posisimu di Leaderboard di bawah, atau coba ulang lagi jika ingin mengejar nilai sempurna <strong>100</strong>!';
+          motiActions.innerHTML =
+            '<button type="button" id="moti-improve-btn" class="py-2.5 px-4 rounded-xl bg-butter border border-amber-200 text-ink font-display font-bold text-xs sm:text-sm btn-cozy cursor-pointer">⭐ Kejar Skor 100 Lagi</button>';
+
+          document.getElementById('moti-improve-btn').addEventListener('click', start40Quiz);
+        }
+
+        // Render chapter breakdown bars
+        var barsHtml = '';
+        var chKeys = ['ch1', 'ch2', 'ch3', 'ch4'];
+        for (var i = 0; i < chKeys.length; i++) {
+          var key = chKeys[i];
+          var info = quiz.byChapter[key];
+          var pct = info.total > 0 ? Math.round((info.correct / info.total) * 100) : 0;
+          var barColor = pct >= 85 ? 'bg-sage' : 'bg-amber-400';
+          barsHtml += '<div>';
+          barsHtml += '<div class="flex justify-between text-xs font-bold mb-1"><span>' + info.label + '</span><span>' + info.correct + '/' + info.total + ' (' + pct + '%)</span></div>';
+          barsHtml += '<div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full ' + barColor + ' rounded-full" style="width:' + pct + '%"></div></div>';
+          barsHtml += '</div>';
+        }
+        document.getElementById('res-chapter-bars').innerHTML = barsHtml;
+
+        // Build formatted report
+        var nowStr = new Date().toLocaleString('id-ID');
+        var reportLines = [
+          '=== HASIL LATIHAN BAHASA INGGRIS LANJUTAN XI ===',
+          'Nama       : ' + state.profile.name,
+          'Kelas      : ' + state.profile.className,
+          'No. Absen  : ' + state.profile.absen,
+          'Nilai Akhir: ' + finalScore + ' / 100 (' + (finalScore >= 85 ? 'TUNTAS >=85' : 'PERLU ULANG <85') + ')',
+          'Benar/Salah: ' + quiz.correct + ' Benar / ' + wrong + ' Salah (40 Soal)',
+          'Rincian Bab: Bab1(' + quiz.byChapter.ch1.correct + '/' + quiz.byChapter.ch1.total + '), ' +
+                       'Bab2(' + quiz.byChapter.ch2.correct + '/' + quiz.byChapter.ch2.total + '), ' +
+                       'Bab3(' + quiz.byChapter.ch3.correct + '/' + quiz.byChapter.ch3.total + '), ' +
+                       'Bab4(' + quiz.byChapter.ch4.correct + '/' + quiz.byChapter.ch4.total + ')',
+          'Waktu      : ' + nowStr
+        ];
+        document.getElementById('res-report-pre').textContent = reportLines.join('\n');
+
+        var payload = {
+          answers: quiz.answers,
+          attemptId: quiz.attemptId,
+          timestamp: new Date().toISOString(),
+          nama: state.profile.name,
+          kelas: state.profile.className,
+          absen: state.profile.absen,
+          nilai: finalScore,
+          benar: quiz.correct,
+          salah: wrong,
+          totalSoal: total,
+          bab1: quiz.byChapter.ch1.correct + '/' + quiz.byChapter.ch1.total,
+          bab2: quiz.byChapter.ch2.correct + '/' + quiz.byChapter.ch2.total,
+          bab3: quiz.byChapter.ch3.correct + '/' + quiz.byChapter.ch3.total,
+          bab4: quiz.byChapter.ch4.correct + '/' + quiz.byChapter.ch4.total
+        };
+        quiz.lastPayload = payload;
+        submitScoreToAppsScript(payload);
+        clearQuizSession();
+        scrollToElement(document.getElementById('quiz-results-card'));
+      }
+
+      /* ---------------------------------------------------------
+         10. EVENT BINDINGS & INITIAL BOOT
+      ---------------------------------------------------------- */
+      function bindDashboardEvents() {
+        document.getElementById('tab-btn-study').addEventListener('click', function () {
+          switchMainTab('study');
+        });
+        document.getElementById('tab-btn-quiz').addEventListener('click', function () {
+          switchMainTab('quiz');
+        });
+        document.getElementById('btn-jump-quiz').addEventListener('click', function () {
+          switchMainTab('quiz');
+          scrollToElement(document.getElementById('panel-quiz'));
+        });
+        document.getElementById('btn-back-study').addEventListener('click', function () {
+          switchMainTab('study');
+          scrollToElement(document.getElementById('study-anchor'));
+        });
+
+        // Flashcards interactions
+        var fcSurface = document.getElementById('flashcard-surface');
+        function flipCard() {
+          fcFlipped = !fcFlipped;
+          renderFlashcard();
+        }
+        fcSurface.addEventListener('click', flipCard);
+        fcSurface.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            flipCard();
+          }
+        });
+
+        document.getElementById('fc-prev-btn').addEventListener('click', function () {
+          fcIndex = (fcIndex - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+          fcFlipped = false;
+          renderFlashcard();
+        });
+
+        document.getElementById('fc-next-btn').addEventListener('click', function () {
+          fcIndex = (fcIndex + 1) % FLASHCARDS.length;
+          fcFlipped = false;
+          renderFlashcard();
+        });
+
+        document.getElementById('fc-master-btn').addEventListener('click', function () {
+          var pos = state.masteredCards.indexOf(fcIndex);
+          if (pos === -1) {
+            state.masteredCards.push(fcIndex);
+            var claimKey = 'fc_' + fcIndex;
+            if (!state.xpClaimed[claimKey]) {
+              state.xpClaimed[claimKey] = true;
+              state.xp += 20;
+              showToast('Kartu ditandai hafal! +20 ⭐', '🌟');
+            } else {
+              showToast('Kartu ditandai hafal!', '✓');
+            }
+          } else {
+            state.masteredCards.splice(pos, 1);
+            showToast('Status hafal dibatalkan', '↩️');
+          }
+          saveSavedState();
+          updateHUD();
+          renderFlashcard();
+        });
+
+        // Chapter pills
+        var chPills = document.querySelectorAll('.ch-pill');
+        for (var i = 0; i < chPills.length; i++) {
+          chPills[i].addEventListener('click', function () {
+            renderStudyChapter(this.getAttribute('data-ch'), true);
+          });
+        }
+
+        // Quiz buttons
+        document.getElementById('btn-start-40').addEventListener('click', start40Quiz);
+        document.getElementById('btn-retry-40').addEventListener('click', start40Quiz);
+
+        document.getElementById('btn-next-question').addEventListener('click', function () {
+          if (!quiz.answered) return;
+          if (quiz.idx + 1 >= quiz.questions.length) {
+            finishQuiz();
+          } else {
+            quiz.idx++;
+            quiz.answered = false;
+            saveQuizSession();
+            renderCurrentQuestion();
+            scrollToElement(document.getElementById('question-focus-card'));
+          }
+        });
+
+        document.getElementById('btn-copy-report').addEventListener('click', function () {
+          var text = document.getElementById('res-report-pre').textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              showToast('Laporan nilai berhasil disalin!', '📋');
+            }).catch(function () {
+              showToast('Silakan blok & salin teks laporan di atas.', '📄');
+            });
+          } else {
+            showToast('Silakan blok & salin teks laporan di atas.', '📄');
+          }
+        });
+
+        document.getElementById('btn-resend').addEventListener('click', function () {
+          if (quiz.lastPayload) {
+            submitScoreToAppsScript(quiz.lastPayload);
+          }
+        });
+
+        // Leaderboard filter & search events
+        document.getElementById('btn-refresh-lb').addEventListener('click', function () {
+          fetchCohortLeaderboard();
+          showToast('Memperbarui peringkat...', '🔄');
+        });
+
+        var lbClsBtns = document.querySelectorAll('.lb-cls-btn');
+        for (var j = 0; j < lbClsBtns.length; j++) {
+          lbClsBtns[j].addEventListener('click', function () {
+            leaderboardState.filterClass = this.getAttribute('data-lbcls');
+            for (var m = 0; m < lbClsBtns.length; m++) {
+              var active = lbClsBtns[m].getAttribute('data-lbcls') === leaderboardState.filterClass;
+              lbClsBtns[m].className = active
+                ? 'lb-cls-btn px-3 py-1.5 rounded-full bg-ink text-white text-xs font-extrabold whitespace-nowrap cursor-pointer'
+                : 'lb-cls-btn px-3 py-1.5 rounded-full bg-cream border border-slate-200 text-ink text-xs font-extrabold whitespace-nowrap cursor-pointer';
+            }
+            renderLeaderboard();
+          });
+        }
+
+        document.getElementById('lb-search-input').addEventListener('input', function () {
+          leaderboardState.searchTerm = this.value;
+          renderLeaderboard();
+        });
+      }
+
+      window.addEventListener("online", flushPendingSubmissions);
+      // Initialize App
+      loadSavedState();
+      renderOnboardingOptions();
+      bindOnboardingEvents();
+      bindDashboardEvents();
+
+      if (state.profile) {
+        openMainDashboard();
+      }
+    })();
+  </script>
+</body>
+</html>
